@@ -263,7 +263,7 @@ document.body.append(bar);
 let job = null;
 function endJob() { job?.ctrl.abort(); job = null; bar.hidden = true; bar.replaceChildren(); document.body.classList.remove('has-savebar'); }
 function drawBar() {
-  if (!job) return;
+  if (!job?.visible) return;
   const { items, files, ready } = job, n = items.length;
   const x = $('button', { class: 'savebar-x', type: 'button', 'aria-label': 'ביטול', onclick: endJob, html: icon('close') });
   if (!ready) {
@@ -294,9 +294,9 @@ async function shareNow(e) {
     toast('השמירה לא הצליחה. אפשר ללחוץ שוב.');
   } finally { if (span?.isConnected) span.textContent = was; }
 }
-async function startSave(items) {
+async function startSave(items, quiet) {
   if (job) return toast('הורדה קודמת עוד בהכנה. אפשר לבטל אותה ב-X למטה.');
-  const me = job = { items, files: [], ready: false, from: 0, chunk: 60, ctrl: new AbortController(), got: 0, total: items.reduce((a, it) => a + (it.size || 0), 0) };
+  const me = job = { items, files: [], ready: false, visible: !quiet, from: 0, chunk: 60, ctrl: new AbortController(), got: 0, total: items.reduce((a, it) => a + (it.size || 0), 0) };
   let paint = 0;
   const onBytes = k => { me.got += k; if (job === me && performance.now() - paint > 250) { paint = performance.now(); drawBar(); } };
   drawBar();
@@ -312,7 +312,8 @@ async function startSave(items) {
     me.files = out; me.ready = true; drawBar();
   } catch (err) {
     if (job !== me) return;
-    endJob(); toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.');
+    const shown = me.visible; endJob();
+    if (shown) toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.');
   }
 }
 function saveFile(f) {
@@ -386,11 +387,21 @@ async function quickSave(i) {
 }
 
 function openSectionSheet(s) {
+  // באייפון מתחילים להכין כבר כשהחלון נפתח, כדי שהשמירה תהיה מוכנה מהר יותר. נסגר בלי שמירה: מבטלים
+  let pre = null;
+  const save = () => {
+    if (pre && job === pre) { pre.visible = true; closeSheet(); drawBar(); }
+    else { closeSheet(); startSave(s.items); }
+  };
   openSheet(s.title, counts(s.items), [
-    isTouch && action({ ic: 'phone', label: `${canShareFiles ? 'שמירת' : 'הורדת'} ${counts(s.items)} לטלפון`, sub: 'באיכות מלאה. מכין ברקע, אפשר להמשיך לגלול', primary: true, onclick: () => { closeSheet(); startSave(s.items); } }),
+    isTouch && action({ ic: 'phone', label: `${canShareFiles ? 'שמירת' : 'הורדת'} ${counts(s.items)} לטלפון`, sub: 'באיכות מלאה. מכין ברקע, אפשר להמשיך לגלול', primary: true, onclick: save }),
     !isTouch && zipButton(s),
     s.driveFolder && action({ ic: 'folder', label: 'פתיחה בגוגל דרייב', sub: 'כל קובץ בנפרד, באיכות מלאה', href: s.driveFolder }),
   ]);
+  if (canShareFiles && !job) {
+    startSave(s.items, true); pre = job;
+    sheetAbort.signal.addEventListener('abort', () => { if (job === pre && !pre.visible) endJob(); });
+  }
 }
 function openAllSheet() {
   openSheet('הורדת כל הגלריה', counts(all), [
