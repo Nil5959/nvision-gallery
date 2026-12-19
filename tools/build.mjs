@@ -20,16 +20,19 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => {
   if (v.startsWith('--')) a.push([v.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]);
   return a;
 }, []));
-if (!args.src) { console.error('חסר --src'); process.exit(1); }
+if (!args.src || args.src === true) { console.error('חסר --src'); process.exit(1); }
+if (args.drive === true || args.client === true) { console.error('--drive ו---client צריכים ערך'); process.exit(1); }
 
 const PHOTO = /\.(jpe?g|png|heic|tiff?)$/i;
 const VIDEO = /\.(mp4|mov|m4v)$/i;
 const LARGE = 2048, THUMB = 800;
 
-const id = args.id || crypto.randomBytes(8).toString('hex');
-const out = path.join(ROOT, 'g', id);
+const id = args.id || crypto.randomBytes(8).toString('hex'); // שם בכתובת, למשל maya-and-leshi
+if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || ['assets', 'tools'].includes(id)) { console.error('--id: רק אותיות אנגליות קטנות, ספרות ומקף'); process.exit(1); }
+const out = path.join(ROOT, id);
+console.log(`גלריה: ${id} (להרצה חוזרת: --id ${id})`);
 await fs.mkdir(out, { recursive: true });
-const prev = await fs.readFile(path.join(out, 'gallery.json'), 'utf8').then(JSON.parse).catch(() => null);
+const prev = await fs.readFile(path.join(out, 'gallery.json'), 'utf8').then(JSON.parse, e => { if (e.code === 'ENOENT') return null; throw e; });
 
 // ---------- עזרים ----------
 async function pool(items, n, fn) {
@@ -90,17 +93,22 @@ if (prev) {
 }
 
 const sections = [];
-for (const [si, folder] of dirs.entries()) {
+const usedKeys = new Set(prev?.sections.map(s => s.key) || []);
+const freeKey = () => { for (let k = 1; ; k++) { const key = `s${String(k).padStart(2, '0')}`; if (!usedKeys.has(key)) { usedKeys.add(key); return key; } } };
+for (const folder of dirs) {
   const files = (await fs.readdir(path.join(args.src, folder))).filter(f => PHOTO.test(f) || VIDEO.test(f))
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   if (!files.length) continue;
   const old = prev?.sections.find(s => s.folder === folder);
-  const key = old?.key || `s${String(si + 1).padStart(2, '0')}`;
+  const key = old?.key || freeKey();
   await fs.mkdir(path.join(out, 'img', key), { recursive: true });
   const items = new Array(files.length); let done = 0;
+  // שם קובץ באנגלית בלבד, וייחודי בתוך החלק
+  const seen = new Map();
+  const stems = files.map(f => { const b = path.parse(f).name.replace(/[^\w.-]+/g, '_') || 'x'; const n = seen.get(b) || 0; seen.set(b, n + 1); return n ? `${b}-${n}` : b; });
   await pool(files, Math.max(4, os.cpus().length), async (f, i) => {
     const src = path.join(args.src, folder, f);
-    const stem = path.parse(f).name.replace(/[^\w.-]+/g, '_');
+    const stem = stems[i];
     const base = path.join(out, 'img', key, stem);
     const rel = `img/${key}/${stem}`;
     if (VIDEO.test(f)) {
@@ -116,33 +124,37 @@ for (const [si, folder] of dirs.entries()) {
   sections.push({ key, folder, title: old?.title || folder, nav: old?.nav || folder, items });
 }
 
+if (!sections.length) { console.error('לא נמצאו תמונות בתת-תיקיות של --src. כל חלק צריך להיות תת-תיקייה.'); process.exit(1); }
+
 // ---------- דרייב ----------
 let drive = prev?.drive || null;
 if (args.drive) {
   const remote = DRIVE_REMOTE + args.drive;
   const opts = ['--transfers', '8', '--checkers', '16', '--drive-chunk-size', '64M', '--fast-list'];
   console.log('מעלה מקור לדרייב…');
-  await run('rclone', ['copy', args.src, remote, '--exclude', '.*', '--exclude', 'ZIP - הורדה/**', ...opts], { maxBuffer: 1e8 });
+  // sync: מה שהוסר מהגלריה יורד גם מהדרייב. רק תמונות וסרטונים בתיקיות החלקים.
+  const media = ['--filter', '- ZIP - הורדה/**', '--filter', '- .*', ...dirs.flatMap(d => ['--filter', `+ /${d.replace(/[\\*?[\]{}]/g, '\\$&')}/*.{jpg,jpeg,JPG,JPEG,png,PNG,heic,HEIC,tif,tiff,TIF,TIFF,mp4,MP4,mov,MOV,m4v,M4V}`]), '--filter', '- **'];
+  await run('rclone', ['sync', args.src, remote, ...media, ...opts], { maxBuffer: 1e8 });
   // ZIP לכל חלק ולכל הגלריה (בלי דחיסה: JPEG כבר דחוס)
   const zdir = path.join(os.tmpdir(), `nv-zip-${id}`);
   await fs.mkdir(zdir, { recursive: true });
-  const allName = `${args.client || 'גלריה'} - הכל.zip`;
-  for (const s of sections) {
-    const z = path.join(zdir, `${s.folder}.zip`);
-    await fs.rm(z, { force: true });
-    await run('zip', ['-0', '-q', '-r', z, s.folder, '-x', '.*', '*/.*'], { cwd: args.src, maxBuffer: 1e8 });
-  }
-  await fs.rm(path.join(zdir, allName), { force: true });
-  await run('zip', ['-0', '-q', '-r', path.join(zdir, allName), ...sections.map(s => s.folder), '-x', '.*', '*/.*'], { cwd: args.src, maxBuffer: 1e8 });
+  const allName = `${(args.client || prev?.client || 'גלריה').replaceAll('/', '-')} - הכל.zip`;
+  // bsdtar עם UTF-8: שמות בעברית נפתחים נכון גם בווינדוס
+  const zip = (out, entries) => run('bsdtar', ['-a', '-cf', out, '--options', 'zip:compression=store', '--exclude', '.*',
+    ...entries], { cwd: args.src, maxBuffer: 1e8, env: { ...process.env, LC_ALL: 'en_US.UTF-8' } });
+  const onlyMedia = s => s.items.map(it => `${s.folder}/${it.name}`);
+  for (const s of sections) await zip(path.join(zdir, `${s.folder}.zip`), onlyMedia(s));
+  await zip(path.join(zdir, allName), sections.flatMap(onlyMedia));
   console.log('מעלה ZIP…');
-  await run('rclone', ['copy', zdir, remote + '/ZIP - הורדה', ...opts], { maxBuffer: 1e8 });
+  await run('rclone', ['sync', zdir, remote + '/ZIP - הורדה', ...opts], { maxBuffer: 1e8 });
   await fs.rm(zdir, { recursive: true, force: true });
   await run('rclone', ['link', remote]); // שיתוף: כל מי שיש לו קישור, צפייה בלבד. הילדים יורשים.
   const { stdout } = await run('rclone', ['lsjson', '-R', remote, '--fast-list'], { maxBuffer: 1e8 });
   const list = JSON.parse(stdout);
   const byPath = Object.fromEntries(list.map(e => [e.Path.normalize('NFC'), e]));
-  const { stdout: rootJson } = await run('rclone', ['lsjson', DRIVE_REMOTE, '--dirs-only'], { maxBuffer: 1e8 });
-  const rootId = JSON.parse(rootJson).find(e => e.Name.normalize('NFC') === args.drive.normalize('NFC'))?.ID;
+  const parent = path.posix.dirname(args.drive), leaf = path.posix.basename(args.drive);
+  const { stdout: rootJson } = await run('rclone', ['lsjson', DRIVE_REMOTE + (parent === '.' ? '' : parent), '--dirs-only'], { maxBuffer: 1e8 });
+  const rootId = JSON.parse(rootJson).find(e => e.Name.normalize('NFC') === leaf.normalize('NFC'))?.ID;
   const folderUrl = fid => `https://drive.google.com/drive/folders/${fid}`;
   const zipOf = name => { const e = byPath[`ZIP - הורדה/${name}`.normalize('NFC')]; return e && { id: e.ID, size: e.Size }; };
   for (const s of sections) {
@@ -165,12 +177,14 @@ if (args.drive) {
 }
 
 // ---------- כתיבה ----------
-const first = sections[0]?.items.find(i => i.type === 'photo');
+const first = sections.flatMap(s => s.items).find(i => i.type === 'photo') || sections[0].items[0];
+const used = new Set(sections.flatMap(s => s.items.flatMap(i => [i.large, i.thumb, i.src].filter(Boolean))));
 const gallery = {
   client: args.client || prev?.client || '',
   title: args.title || prev?.title || '',
   date: args.date || prev?.date || '',
-  cover: prev?.cover || (first && first.large),
+  cover: used.has(prev?.cover) ? prev.cover : first.large,
+  og: prev?.og, // תמונה לתצוגה בוואטסאפ (1200x630), אם קיימת
   drive,
   sections,
 };
@@ -178,18 +192,17 @@ await fs.writeFile(path.join(out, 'gallery.json'), JSON.stringify(gallery, null,
 const tpl = await fs.readFile(path.join(ROOT, 'tools/page.html'), 'utf8');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pageTitle = [gallery.client, gallery.title].filter(Boolean).join(' · ');
-await fs.writeFile(path.join(out, 'index.html'), tpl
-  .replaceAll('{{TITLE}}', esc(pageTitle))
-  .replaceAll('{{OG_IMAGE}}', esc(`${SITE.base}/g/${id}/${gallery.cover}`))
-  .replaceAll('{{URL}}', esc(`${SITE.base}/g/${id}/`)));
+const vars = { TITLE: esc(pageTitle), OG_IMAGE: esc(`${SITE.base}/${id}/${gallery.og || gallery.cover}`), URL: esc(`${SITE.base}/${id}/`) };
+await fs.writeFile(path.join(out, 'index.html'), tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m));
 
 // ניקוי קבצים שכבר לא בשימוש
-const used = new Set(sections.flatMap(s => s.items.flatMap(i => [i.large, i.thumb, i.src].filter(Boolean))));
-for (const s of await fs.readdir(path.join(out, 'img'))) {
+for (const d of await fs.readdir(path.join(out, 'img'), { withFileTypes: true })) {
+  if (!d.isDirectory()) continue;
+  const s = d.name;
   for (const f of await fs.readdir(path.join(out, 'img', s))) {
     const rel = `img/${s}/${f}`;
     if (!used.has(rel) && !/-poster\.jpg$/.test(f)) await fs.rm(path.join(out, rel));
   }
 }
 const n = sections.reduce((a, s) => a + s.items.length, 0);
-console.log(`\nמוכן: ${n} פריטים ב-${sections.length} חלקים.\nקישור: ${SITE.base}/g/${id}/`);
+console.log(`\nמוכן: ${n} פריטים ב-${sections.length} חלקים.\nקישור: ${SITE.base}/${id}/`);

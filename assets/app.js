@@ -27,8 +27,11 @@ const icon = name => {
 const mb = bytes => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 const driveUrl = id => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
 const isTouch = matchMedia('(pointer: coarse)').matches;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = isTouch && !isIOS;
+// רק באייפון חלון השיתוף כולל "שמירת תמונות". באנדרואיד מורידים קבצים רגיל.
 const canShareFiles = (() => {
-  try { return isTouch && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); }
+  try { return isIOS && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); }
   catch { return false; }
 })();
 const plural = (n, one, many) => n === 1 ? one : `${n.toLocaleString('he-IL')} ${many}`;
@@ -55,7 +58,7 @@ const counts = items => {
 
 // ---------- שער ----------
 const dateText = G.date ? new Date(G.date + 'T12:00').toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-const brand = () => $('span', { class: 'brand' }, $('img', { src: '../../assets/logo-mark.svg', alt: '', width: 28, height: 28 }), $('span', { class: 'word' }, $('b', {}, 'N'), ' VISION'));
+const brand = () => $('span', { class: 'brand' }, $('img', { src: '../assets/logo-mark.svg', alt: '', width: 28, height: 28 }), $('span', { class: 'word' }, $('b', {}, 'N'), ' VISION'));
 const cover = $('header', { class: 'cover' },
   $('img', { class: 'cover-img', src: G.cover, alt: '', fetchpriority: 'high', decoding: 'async' }),
   $('div', { class: 'cover-top' }, brand()),
@@ -71,7 +74,7 @@ const cover = $('header', { class: 'cover' },
 // ---------- ניווט ----------
 const chips = G.sections.map((s, si) => $('a', { class: 'chip', href: `#${s.key}`, 'data-si': si, title: s.title }, s.nav));
 const nav = $('nav', { class: 'nav', 'aria-label': 'חלקי הגלריה' },
-  $('a', { class: 'nav-home', href: '#top', 'aria-label': 'לראש הגלריה', title: 'לראש הגלריה' }, $('img', { src: '../../assets/logo-mark.svg', alt: '', width: 26, height: 26 })),
+  $('a', { class: 'nav-home', href: '#top', 'aria-label': 'לראש הגלריה', title: 'לראש הגלריה' }, $('img', { src: '../assets/logo-mark.svg', alt: '', width: 26, height: 26 })),
   $('div', { class: 'chips' }, chips));
 
 // ---------- חלקים וגריד ----------
@@ -79,7 +82,7 @@ let eager = 8;
 const sections = G.sections.map(s => $('section', { class: 'section', id: s.key, 'aria-labelledby': `${s.key}-h` },
   $('div', { class: 'section-head' },
     $('div', {}, $('h2', { id: `${s.key}-h` }, s.title), $('p', { class: 'section-meta' }, counts(s.items))),
-    (canShareFiles || s.zip || s.driveFolder) && $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet(s), html: icon('download') + '<span>הורדה</span>', 'aria-label': `הורדת ${s.title}` })),
+    (isTouch || s.zip || s.driveFolder) && $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet(s), html: icon('download') + '<span>הורדה</span>', 'aria-label': `הורדת ${s.title}` })),
   $('div', { class: 'grid' }, s.items.map(it => {
     const i = all.indexOf(it);
     return $('a', {
@@ -109,6 +112,7 @@ sections.forEach(s => spy.observe(s));
 
 // ---------- היסטוריה: כפתור "חזור" סוגר חלונות ולא יוצא מהגלריה ----------
 const layers = [];
+if (history.state?.nvLayer) history.go(-history.state.nvLayer);
 function pushLayer(close) { layers.push(close); history.pushState({ nvLayer: layers.length }, ''); }
 function popLayer() { if (layers.length && history.state?.nvLayer === layers.length) { layers.pop(); history.back(); } }
 addEventListener('popstate', () => {
@@ -137,6 +141,10 @@ lightbox.on('contentLoad', e => {
     $('video', { src: content.data.videoSrc, poster: content.data.poster, controls: true, playsinline: true, preload: 'metadata' }));
   content.onLoaded();
 });
+lightbox.on('pointerDown', e => {
+  const v = e.originalEvent.target.closest?.('.pswp-video video');
+  if (v && e.originalEvent.clientY > v.getBoundingClientRect().bottom - 64) e.preventDefault();
+});
 const pauseVideos = () => document.querySelectorAll('.pswp video').forEach(v => v.pause());
 lightbox.on('change', pauseVideos);
 lightbox.on('close', pauseVideos);
@@ -148,7 +156,7 @@ lightbox.on('uiRegister', () => {
   });
   ui.registerElement({
     name: 'nv-caption', order: 9, appendTo: 'root',
-    onInit: (el, pswp) => pswp.on('change', () => { const it = all[pswp.currIndex]; el.textContent = `${it.section.title} · ${it.pos + 1} מתוך ${it.section.items.length}`; }),
+    onInit: (el, pswp) => pswp.on('change', () => { const it = all[pswp.currIndex]; el.hidden = it.type === 'video'; el.textContent = `${it.section.title} · ${it.pos + 1} מתוך ${it.section.items.length}`; }),
   });
 });
 lightbox.on('beforeOpen', () => pushLayer(() => lightbox.pswp?.close()));
@@ -168,19 +176,26 @@ document.body.append(toastEl);
 let toastT;
 function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); }
 
-let sheetEl = null;
-function closeSheet() { if (sheetEl) { sheetEl.remove(); sheetEl = null; popLayer(); } }
+let sheetEl = null, sheetAbort = null;
+function dropSheet() { sheetAbort?.abort(); sheetAbort = null; sheetEl?.remove(); sheetEl = null; }
+function closeSheet() { if (sheetEl) { dropSheet(); popLayer(); } }
+addEventListener('keydown', e => {
+  if (!sheetEl) return;
+  e.stopImmediatePropagation();
+  if (e.key === 'Escape') closeSheet();
+}, true);
 function openSheet(title, sub, actions, note) {
   if (sheetEl) closeSheet();
+  sheetAbort = new AbortController();
   const panel = $('div', { class: 'sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
     $('div', { class: 'sheet-head' },
       $('div', {}, $('h3', {}, title), sub && $('p', {}, sub)),
       $('button', { class: 'icon-btn', type: 'button', 'aria-label': 'סגירה', title: 'סגירה', html: icon('close'), onclick: closeSheet })),
     $('div', { class: 'sheet-actions' }, actions.filter(Boolean)),
     note && $('p', { class: 'sheet-note' }, note));
-  sheetEl = $('div', { class: 'sheet', onclick: e => { if (e.target === sheetEl) closeSheet(); }, onkeydown: e => { if (e.key === 'Escape') { e.stopPropagation(); closeSheet(); } } }, panel);
-  document.body.append(sheetEl);
-  pushLayer(() => { sheetEl?.remove(); sheetEl = null; });
+  sheetEl = $('div', { class: 'sheet', dir: 'rtl', onclick: e => { if (e.target === sheetEl) closeSheet(); } }, panel);
+  (lightbox.pswp?.element || document.body).append(sheetEl);
+  pushLayer(dropSheet);
   panel.querySelector('.action, .icon-btn').focus();
 }
 const action = ({ ic, label, sub, href, download, onclick, primary }) => {
@@ -191,13 +206,13 @@ const action = ({ ic, label, sub, href, download, onclick, primary }) => {
 };
 
 // שמירה לתמונות בטלפון: מורידים מראש (כדי שחלון השיתוף ייפתח מיד בלחיצה) ואז navigator.share
-async function toFiles(items) {
+const fileName = it => it.name.replace(/\.[^.]+$/, it.type === 'video' ? '.mp4' : '.jpg');
+async function toFiles(items, signal) {
   return Promise.all(items.map(async it => {
-    const r = await fetch(it.type === 'video' ? it.src : it.large);
+    const r = await fetch(it.type === 'video' ? it.src : it.large, { signal });
     if (!r.ok) throw new Error(r.status);
     const blob = await r.blob();
-    const name = it.name.replace(/\.[^.]+$/, it.type === 'video' ? '.mp4' : '.jpg');
-    return new File([blob], name, { type: blob.type || (it.type === 'video' ? 'video/mp4' : 'image/jpeg') });
+    return new File([blob], fileName(it), { type: blob.type || (it.type === 'video' ? 'video/mp4' : 'image/jpeg') });
   }));
 }
 function shareButton(items) {
@@ -208,11 +223,11 @@ function shareButton(items) {
     const chunk = items.slice(from, from + SHARE_CHUNK);
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
     btn.querySelector('small').textContent = 'מכין את הקבצים…';
-    ready = toFiles(chunk).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
-      err => { btn.querySelector('small').textContent = 'ההכנה נכשלה. לחיצה תנסה שוב.'; btn.disabled = false; ready = null; throw err; });
+    ready = toFiles(chunk, sheetAbort?.signal).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
+      err => { btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'ההכנה נכשלה. לחיצה תנסה שוב.'; btn.disabled = false; ready = null; throw err; });
     ready.catch(() => {});
   };
-  btn = action({ ic: 'phone', label: label(), sub: ' ', primary: true, onclick: async () => {
+  btn = action({ ic: 'phone', label: label(), sub: items.some(i => i.type === 'video') ? 'לחיצה מכינה את הקובץ' : ' ', primary: true, onclick: async () => {
     if (!ready) return prep();
     try {
       await navigator.share({ files: await ready });
@@ -225,23 +240,30 @@ function shareButton(items) {
       if (err.name !== 'AbortError') toast('השמירה לא הצליחה. אפשר לנסות שוב, או להוריד את הקובץ המקורי.');
     }
   } });
-  queueMicrotask(prep);
+  if (!items.some(i => i.type === 'video')) queueMicrotask(prep);
   return btn;
+}
+// אנדרואיד: מורידים את התמונות (2048) אחת אחרי השנייה לתיקיית ההורדות, שמופיעה בגלריה
+function downloadButton(items) {
+  return action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'איכות גבוהה, נשמר בגלריה של הטלפון', primary: true, onclick: () => {
+    items.forEach((it, k) => setTimeout(() => { const a = $('a', { href: it.type === 'video' ? it.src : it.large, download: fileName(it) }); document.body.append(a); a.click(); a.remove(); }, k * 350));
+    toast(items.length === 1 ? 'ההורדה התחילה.' : `מוריד ${items.length} קבצים. אם הטלפון שואל, מאשרים הורדה של כמה קבצים.`);
+  } });
 }
 
 function openItemSheet(it) {
   const video = it.type === 'video';
   openSheet(video ? 'הורדת הסרטון' : 'הורדת התמונה', `${it.section.title} · ${it.pos + 1}`, [
-    canShareFiles && shareButton([it]),
+    canShareFiles ? shareButton([it]) : isAndroid && downloadButton([it]),
     it.drive
-      ? action({ ic: 'file', label: video ? 'הסרטון המקורי' : 'קובץ מקורי באיכות מלאה', sub: [it.size && mb(it.size), isTouch && 'נשמר באפליקציית הקבצים'].filter(Boolean).join(' · '), href: driveUrl(it.drive), primary: !canShareFiles })
-      : action({ ic: 'file', label: video ? 'הורדת הסרטון' : 'הורדת התמונה', sub: 'איכות גבוהה', href: video ? it.src : it.large, download: it.name, primary: !canShareFiles }),
+      ? action({ ic: 'file', label: video ? 'הסרטון המקורי' : 'קובץ מקורי באיכות מלאה', sub: [it.size && mb(it.size), isTouch && 'נשמר באפליקציית הקבצים'].filter(Boolean).join(' · '), href: driveUrl(it.drive), primary: !isTouch })
+      : action({ ic: 'file', label: video ? 'הורדת הסרטון' : 'הורדת התמונה', sub: 'איכות גבוהה', href: video ? it.src : it.large, download: fileName(it), primary: !isTouch }),
   ]);
 }
 function openSectionSheet(s) {
   openSheet(s.title, counts(s.items), [
-    canShareFiles && shareButton(s.items),
-    s.zip && action({ ic: 'zip', label: 'קובץ ZIP באיכות מלאה', sub: `${mb(s.zip.size)}${isTouch ? ' · נוח יותר במחשב' : ''}`, href: driveUrl(s.zip.id), primary: !canShareFiles }),
+    canShareFiles ? shareButton(s.items) : isAndroid && downloadButton(s.items),
+    s.zip && action({ ic: 'zip', label: 'קובץ ZIP באיכות מלאה', sub: `${mb(s.zip.size)}${isTouch ? ' · נוח יותר במחשב' : ''}`, href: driveUrl(s.zip.id), primary: !isTouch }),
     s.driveFolder && action({ ic: 'folder', label: 'פתיחה בגוגל דרייב', sub: 'כל קובץ בנפרד, באיכות מלאה', href: s.driveFolder }),
   ]);
 }

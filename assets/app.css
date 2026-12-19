@@ -6,6 +6,7 @@
   --text: #F2F5F7; --muted: #9AABB8; --green: #10B981; --cyan: #06B6D4; --blue: #2563EB;
   --gap: 4px; --row: 150px; --pad: 16px; --r-ctl: 10px; --r-card: 16px;
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --pad-x: max(var(--pad), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   color-scheme: dark;
 }
 @media (min-width: 600px) { :root { --row: 220px; --pad: 28px; --gap: 6px; } }
@@ -14,14 +15,14 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; } }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 Assistant, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .boot { padding: 40vh 24px 0; text-align: center; color: var(--muted); }
 
 /* ---------- מותג ---------- */
 .brand { display: inline-flex; align-items: center; gap: 10px; }
-.brand .word { font-weight: 300; letter-spacing: .18em; font-size: 15px; direction: ltr; }
+.brand .word { font-weight: 400; letter-spacing: .18em; font-size: 15px; direction: ltr; }
 .brand .word b { font-weight: 700; letter-spacing: .06em; }
 
 /* ---------- שער ---------- */
@@ -47,7 +48,7 @@ a { color: inherit; }
 .btn-small:hover { background: rgba(16,185,129,.12); }
 
 /* ---------- ניווט ---------- */
-.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px var(--pad); padding-top: calc(8px + env(safe-area-inset-top, 0px));
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 8px var(--pad-x); padding-top: calc(8px + env(safe-area-inset-top, 0px));
   background: rgba(11,22,32,.86); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-bottom: 1px solid var(--line); }
 .nav-home { flex: none; display: grid; place-items: center; width: 44px; height: 44px; }
 .chips { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to left, #000 92%, transparent); mask-image: linear-gradient(to left, #000 92%, transparent); }
@@ -59,7 +60,7 @@ a { color: inherit; }
 
 /* ---------- חלקים ---------- */
 #gallery { scroll-margin-top: 0; }
-.section { padding: 40px var(--pad) 8px; scroll-margin-top: 60px; content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+.section { padding: 40px var(--pad-x) 8px; scroll-margin-top: 60px; }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .section-head h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
 .section-meta { margin: 2px 0 0; color: var(--muted); font-size: 14px; }

@@ -1,0 +1,1996 @@
+{
+ "client": "מאיה ולשי",
+ "title": "שמלות להשכרה",
+ "date": "2026-12-19",
+ "cover": "img/s01/DSC02277.jpg",
+ "og": "og.jpg",
+ "drive": null,
+ "sections": [
+  {
+   "key": "s03",
+   "folder": "שמלה 01 - זהב מטאלי מיני",
+   "title": "שמלה 01 - זהב מטאלי מיני",
+   "nav": "01 זהב",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02170.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5a5143",
+     "large": "img/s03/DSC02170.jpg",
+     "thumb": "img/s03/DSC02170.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02173.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6b6153",
+     "large": "img/s03/DSC02173.jpg",
+     "thumb": "img/s03/DSC02173.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02174.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#605649",
+     "large": "img/s03/DSC02174.jpg",
+     "thumb": "img/s03/DSC02174.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02176.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5a5346",
+     "large": "img/s03/DSC02176.jpg",
+     "thumb": "img/s03/DSC02176.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02179.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#564f43",
+     "large": "img/s03/DSC02179.jpg",
+     "thumb": "img/s03/DSC02179.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02181.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3b3930",
+     "large": "img/s03/DSC02181.jpg",
+     "thumb": "img/s03/DSC02181.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02183.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4235",
+     "large": "img/s03/DSC02183.jpg",
+     "thumb": "img/s03/DSC02183.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02184.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4d4235",
+     "large": "img/s03/DSC02184.jpg",
+     "thumb": "img/s03/DSC02184.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02185.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5b5246",
+     "large": "img/s03/DSC02185.jpg",
+     "thumb": "img/s03/DSC02185.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02186.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#383329",
+     "large": "img/s03/DSC02186.jpg",
+     "thumb": "img/s03/DSC02186.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02188.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#625140",
+     "large": "img/s03/DSC02188.jpg",
+     "thumb": "img/s03/DSC02188.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02193.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#584d3f",
+     "large": "img/s03/DSC02193.jpg",
+     "thumb": "img/s03/DSC02193.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02194.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3c372d",
+     "large": "img/s03/DSC02194.jpg",
+     "thumb": "img/s03/DSC02194.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02197.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#655d51",
+     "large": "img/s03/DSC02197.jpg",
+     "thumb": "img/s03/DSC02197.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02198.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6d6052",
+     "large": "img/s03/DSC02198.jpg",
+     "thumb": "img/s03/DSC02198.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02199.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5a5143",
+     "large": "img/s03/DSC02199.jpg",
+     "thumb": "img/s03/DSC02199.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02200.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4438",
+     "large": "img/s03/DSC02200.jpg",
+     "thumb": "img/s03/DSC02200.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02317.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3d372b",
+     "large": "img/s03/DSC02317.jpg",
+     "thumb": "img/s03/DSC02317.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03070.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3b362b",
+     "large": "img/s03/DSC03070.jpg",
+     "thumb": "img/s03/DSC03070.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03076.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#32352e",
+     "large": "img/s03/DSC03076.jpg",
+     "thumb": "img/s03/DSC03076.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03079.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#39332a",
+     "large": "img/s03/DSC03079.jpg",
+     "thumb": "img/s03/DSC03079.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03088.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#39362c",
+     "large": "img/s03/DSC03088.jpg",
+     "thumb": "img/s03/DSC03088.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03101.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#777870",
+     "large": "img/s03/DSC03101.jpg",
+     "thumb": "img/s03/DSC03101.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03107.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#53524b",
+     "large": "img/s03/DSC03107.jpg",
+     "thumb": "img/s03/DSC03107.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03109.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#605a4f",
+     "large": "img/s03/DSC03109.jpg",
+     "thumb": "img/s03/DSC03109.webp"
+    }
+   ]
+  },
+  {
+   "key": "s04",
+   "folder": "שמלה 02 - לילך ז'קארד סטרפלס מיני",
+   "title": "שמלה 02 - לילך ז'קארד סטרפלס מיני",
+   "nav": "02 לילך",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02204.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#686056",
+     "large": "img/s04/DSC02204.jpg",
+     "thumb": "img/s04/DSC02204.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02207.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5b564e",
+     "large": "img/s04/DSC02207.jpg",
+     "thumb": "img/s04/DSC02207.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02208.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#655e55",
+     "large": "img/s04/DSC02208.jpg",
+     "thumb": "img/s04/DSC02208.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02209.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4e4a42",
+     "large": "img/s04/DSC02209.jpg",
+     "thumb": "img/s04/DSC02209.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02212.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#544e43",
+     "large": "img/s04/DSC02212.jpg",
+     "thumb": "img/s04/DSC02212.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02214.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4641",
+     "large": "img/s04/DSC02214.jpg",
+     "thumb": "img/s04/DSC02214.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02216.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#464643",
+     "large": "img/s04/DSC02216.jpg",
+     "thumb": "img/s04/DSC02216.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02222.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#564e48",
+     "large": "img/s04/DSC02222.jpg",
+     "thumb": "img/s04/DSC02222.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02224.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#504842",
+     "large": "img/s04/DSC02224.jpg",
+     "thumb": "img/s04/DSC02224.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02228.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4e483d",
+     "large": "img/s04/DSC02228.jpg",
+     "thumb": "img/s04/DSC02228.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02229.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#544d45",
+     "large": "img/s04/DSC02229.jpg",
+     "thumb": "img/s04/DSC02229.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02238.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#595547",
+     "large": "img/s04/DSC02238.jpg",
+     "thumb": "img/s04/DSC02238.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02240.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5b5749",
+     "large": "img/s04/DSC02240.jpg",
+     "thumb": "img/s04/DSC02240.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02243.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#786b5c",
+     "large": "img/s04/DSC02243.jpg",
+     "thumb": "img/s04/DSC02243.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02250.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#424238",
+     "large": "img/s04/DSC02250.jpg",
+     "thumb": "img/s04/DSC02250.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02255.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d594b",
+     "large": "img/s04/DSC02255.jpg",
+     "thumb": "img/s04/DSC02255.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02258.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#47453b",
+     "large": "img/s04/DSC02258.jpg",
+     "thumb": "img/s04/DSC02258.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02262.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6a6356",
+     "large": "img/s04/DSC02262.jpg",
+     "thumb": "img/s04/DSC02262.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02264.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#544e44",
+     "large": "img/s04/DSC02264.jpg",
+     "thumb": "img/s04/DSC02264.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02266.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#575548",
+     "large": "img/s04/DSC02266.jpg",
+     "thumb": "img/s04/DSC02266.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02269.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4a493e",
+     "large": "img/s04/DSC02269.jpg",
+     "thumb": "img/s04/DSC02269.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02813.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#413c35",
+     "large": "img/s04/DSC02813.jpg",
+     "thumb": "img/s04/DSC02813.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02818.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#515047",
+     "large": "img/s04/DSC02818.jpg",
+     "thumb": "img/s04/DSC02818.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02821.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#515049",
+     "large": "img/s04/DSC02821.jpg",
+     "thumb": "img/s04/DSC02821.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02822.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#65625a",
+     "large": "img/s04/DSC02822.jpg",
+     "thumb": "img/s04/DSC02822.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02823.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4b4a41",
+     "large": "img/s04/DSC02823.jpg",
+     "thumb": "img/s04/DSC02823.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02826.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#7a7368",
+     "large": "img/s04/DSC02826.jpg",
+     "thumb": "img/s04/DSC02826.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02834.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4a4a43",
+     "large": "img/s04/DSC02834.jpg",
+     "thumb": "img/s04/DSC02834.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02840.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#72695e",
+     "large": "img/s04/DSC02840.jpg",
+     "thumb": "img/s04/DSC02840.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02842.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5e574f",
+     "large": "img/s04/DSC02842.jpg",
+     "thumb": "img/s04/DSC02842.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02843.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#796c63",
+     "large": "img/s04/DSC02843.jpg",
+     "thumb": "img/s04/DSC02843.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02851.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#665b53",
+     "large": "img/s04/DSC02851.jpg",
+     "thumb": "img/s04/DSC02851.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02853.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#616060",
+     "large": "img/s04/DSC02853.jpg",
+     "thumb": "img/s04/DSC02853.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02862.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#75695f",
+     "large": "img/s04/DSC02862.jpg",
+     "thumb": "img/s04/DSC02862.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02867.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#665d53",
+     "large": "img/s04/DSC02867.jpg",
+     "thumb": "img/s04/DSC02867.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02874.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#646058",
+     "large": "img/s04/DSC02874.jpg",
+     "thumb": "img/s04/DSC02874.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02878.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#484237",
+     "large": "img/s04/DSC02878.jpg",
+     "thumb": "img/s04/DSC02878.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02881.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4d473c",
+     "large": "img/s04/DSC02881.jpg",
+     "thumb": "img/s04/DSC02881.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02885.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d584e",
+     "large": "img/s04/DSC02885.jpg",
+     "thumb": "img/s04/DSC02885.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02893.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#51483d",
+     "large": "img/s04/DSC02893.jpg",
+     "thumb": "img/s04/DSC02893.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02902.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#575148",
+     "large": "img/s04/DSC02902.jpg",
+     "thumb": "img/s04/DSC02902.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02906.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#615f57",
+     "large": "img/s04/DSC02906.jpg",
+     "thumb": "img/s04/DSC02906.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02911.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4c44",
+     "large": "img/s04/DSC02911.jpg",
+     "thumb": "img/s04/DSC02911.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02914.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#50524a",
+     "large": "img/s04/DSC02914.jpg",
+     "thumb": "img/s04/DSC02914.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02917.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3a3a32",
+     "large": "img/s04/DSC02917.jpg",
+     "thumb": "img/s04/DSC02917.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02920.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#58534a",
+     "large": "img/s04/DSC02920.jpg",
+     "thumb": "img/s04/DSC02920.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02931.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#57534b",
+     "large": "img/s04/DSC02931.jpg",
+     "thumb": "img/s04/DSC02931.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02935.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#53534c",
+     "large": "img/s04/DSC02935.jpg",
+     "thumb": "img/s04/DSC02935.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02937.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4f4d45",
+     "large": "img/s04/DSC02937.jpg",
+     "thumb": "img/s04/DSC02937.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02939.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#66645f",
+     "large": "img/s04/DSC02939.jpg",
+     "thumb": "img/s04/DSC02939.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02941.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#645c55",
+     "large": "img/s04/DSC02941.jpg",
+     "thumb": "img/s04/DSC02941.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02945.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#504e46",
+     "large": "img/s04/DSC02945.jpg",
+     "thumb": "img/s04/DSC02945.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02953.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#363730",
+     "large": "img/s04/DSC02953.jpg",
+     "thumb": "img/s04/DSC02953.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02955.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2a2c26",
+     "large": "img/s04/DSC02955.jpg",
+     "thumb": "img/s04/DSC02955.webp"
+    }
+   ]
+  },
+  {
+   "key": "s01",
+   "folder": "ביחד - שמלה 01 + שמלה 02",
+   "title": "ביחד - שמלה 01 + שמלה 02",
+   "nav": "ביחד 01+02",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02154.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#655b4f",
+     "large": "img/s01/DSC02154.jpg",
+     "thumb": "img/s01/DSC02154.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02156.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#60584c",
+     "large": "img/s01/DSC02156.jpg",
+     "thumb": "img/s01/DSC02156.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02161.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#585146",
+     "large": "img/s01/DSC02161.jpg",
+     "thumb": "img/s01/DSC02161.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02164.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6a5d51",
+     "large": "img/s01/DSC02164.jpg",
+     "thumb": "img/s01/DSC02164.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02165.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6b5d51",
+     "large": "img/s01/DSC02165.jpg",
+     "thumb": "img/s01/DSC02165.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02166.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6e6054",
+     "large": "img/s01/DSC02166.jpg",
+     "thumb": "img/s01/DSC02166.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02168.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#60574c",
+     "large": "img/s01/DSC02168.jpg",
+     "thumb": "img/s01/DSC02168.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02169.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d5349",
+     "large": "img/s01/DSC02169.jpg",
+     "thumb": "img/s01/DSC02169.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02276.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4a41",
+     "large": "img/s01/DSC02276.jpg",
+     "thumb": "img/s01/DSC02276.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02277.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#525149",
+     "large": "img/s01/DSC02277.jpg",
+     "thumb": "img/s01/DSC02277.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02288.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4d4a41",
+     "large": "img/s01/DSC02288.jpg",
+     "thumb": "img/s01/DSC02288.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02294.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#534e45",
+     "large": "img/s01/DSC02294.jpg",
+     "thumb": "img/s01/DSC02294.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02301.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#413b33",
+     "large": "img/s01/DSC02301.jpg",
+     "thumb": "img/s01/DSC02301.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02303.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#37322b",
+     "large": "img/s01/DSC02303.jpg",
+     "thumb": "img/s01/DSC02303.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02308.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#333029",
+     "large": "img/s01/DSC02308.jpg",
+     "thumb": "img/s01/DSC02308.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02314.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4a4339",
+     "large": "img/s01/DSC02314.jpg",
+     "thumb": "img/s01/DSC02314.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02958.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#403e37",
+     "large": "img/s01/DSC02958.jpg",
+     "thumb": "img/s01/DSC02958.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02964.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#454740",
+     "large": "img/s01/DSC02964.jpg",
+     "thumb": "img/s01/DSC02964.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02965.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#515047",
+     "large": "img/s01/DSC02965.jpg",
+     "thumb": "img/s01/DSC02965.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02970.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#534c43",
+     "large": "img/s01/DSC02970.jpg",
+     "thumb": "img/s01/DSC02970.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02978.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4e4a42",
+     "large": "img/s01/DSC02978.jpg",
+     "thumb": "img/s01/DSC02978.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02994.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#514d45",
+     "large": "img/s01/DSC02994.jpg",
+     "thumb": "img/s01/DSC02994.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02995.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#59544c",
+     "large": "img/s01/DSC02995.jpg",
+     "thumb": "img/s01/DSC02995.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03011.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5a5146",
+     "large": "img/s01/DSC03011.jpg",
+     "thumb": "img/s01/DSC03011.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03015.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#716659",
+     "large": "img/s01/DSC03015.jpg",
+     "thumb": "img/s01/DSC03015.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03072.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2f2e27",
+     "large": "img/s01/DSC03072.jpg",
+     "thumb": "img/s01/DSC03072.webp"
+    }
+   ]
+  },
+  {
+   "key": "s05",
+   "folder": "שמלה 03 - זית פליסה סטרפלס ארוכה",
+   "title": "שמלה 03 - זית פליסה סטרפלס ארוכה",
+   "nav": "03 זית",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02327.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#463c33",
+     "large": "img/s05/DSC02327.jpg",
+     "thumb": "img/s05/DSC02327.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02339.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4a4034",
+     "large": "img/s05/DSC02339.jpg",
+     "thumb": "img/s05/DSC02339.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02341.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#51483a",
+     "large": "img/s05/DSC02341.jpg",
+     "thumb": "img/s05/DSC02341.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02343.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4a4336",
+     "large": "img/s05/DSC02343.jpg",
+     "thumb": "img/s05/DSC02343.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02345.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#554d3e",
+     "large": "img/s05/DSC02345.jpg",
+     "thumb": "img/s05/DSC02345.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02348.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#464438",
+     "large": "img/s05/DSC02348.jpg",
+     "thumb": "img/s05/DSC02348.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02350.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5a4d3d",
+     "large": "img/s05/DSC02350.jpg",
+     "thumb": "img/s05/DSC02350.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02352.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#403b2f",
+     "large": "img/s05/DSC02352.jpg",
+     "thumb": "img/s05/DSC02352.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02356.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#36342b",
+     "large": "img/s05/DSC02356.jpg",
+     "thumb": "img/s05/DSC02356.webp"
+    }
+   ]
+  },
+  {
+   "key": "s06",
+   "folder": "שמלה 04 - כסף נצנצים ארוכה מחשוף V",
+   "title": "שמלה 04 - כסף נצנצים ארוכה מחשוף V",
+   "nav": "04 כסף",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02371.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#565249",
+     "large": "img/s06/DSC02371.jpg",
+     "thumb": "img/s06/DSC02371.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02372.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d584f",
+     "large": "img/s06/DSC02372.jpg",
+     "thumb": "img/s06/DSC02372.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02378.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#504c43",
+     "large": "img/s06/DSC02378.jpg",
+     "thumb": "img/s06/DSC02378.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02382.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#56524a",
+     "large": "img/s06/DSC02382.jpg",
+     "thumb": "img/s06/DSC02382.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02387.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5e5851",
+     "large": "img/s06/DSC02387.jpg",
+     "thumb": "img/s06/DSC02387.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02395.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d5952",
+     "large": "img/s06/DSC02395.jpg",
+     "thumb": "img/s06/DSC02395.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02397.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d5850",
+     "large": "img/s06/DSC02397.jpg",
+     "thumb": "img/s06/DSC02397.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02405.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#665e56",
+     "large": "img/s06/DSC02405.jpg",
+     "thumb": "img/s06/DSC02405.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02406.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#696159",
+     "large": "img/s06/DSC02406.jpg",
+     "thumb": "img/s06/DSC02406.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02408.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#58554d",
+     "large": "img/s06/DSC02408.jpg",
+     "thumb": "img/s06/DSC02408.webp"
+    }
+   ]
+  },
+  {
+   "key": "s07",
+   "folder": "שמלה 05 - ורוד תחרה סטרפלס ארוכה",
+   "title": "שמלה 05 - ורוד תחרה סטרפלס ארוכה",
+   "nav": "05 ורוד",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02418.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#423e36",
+     "large": "img/s07/DSC02418.jpg",
+     "thumb": "img/s07/DSC02418.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02420.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#32322b",
+     "large": "img/s07/DSC02420.jpg",
+     "thumb": "img/s07/DSC02420.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02423.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#66655b",
+     "large": "img/s07/DSC02423.jpg",
+     "thumb": "img/s07/DSC02423.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02425.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6c6b62",
+     "large": "img/s07/DSC02425.jpg",
+     "thumb": "img/s07/DSC02425.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02436.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#716c63",
+     "large": "img/s07/DSC02436.jpg",
+     "thumb": "img/s07/DSC02436.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02439.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6d6a61",
+     "large": "img/s07/DSC02439.jpg",
+     "thumb": "img/s07/DSC02439.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02441.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4d45",
+     "large": "img/s07/DSC02441.jpg",
+     "thumb": "img/s07/DSC02441.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02444.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#44473f",
+     "large": "img/s07/DSC02444.jpg",
+     "thumb": "img/s07/DSC02444.webp"
+    }
+   ]
+  },
+  {
+   "key": "s08",
+   "folder": "שמלה 06 - לבן נצנצים מיני גב פתוח",
+   "title": "שמלה 06 - לבן נצנצים מיני גב פתוח",
+   "nav": "06 לבן נצנצים",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02447.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3c3f37",
+     "large": "img/s08/DSC02447.jpg",
+     "thumb": "img/s08/DSC02447.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02448.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#353931",
+     "large": "img/s08/DSC02448.jpg",
+     "thumb": "img/s08/DSC02448.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02451.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#343933",
+     "large": "img/s08/DSC02451.jpg",
+     "thumb": "img/s08/DSC02451.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02458.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#57574e",
+     "large": "img/s08/DSC02458.jpg",
+     "thumb": "img/s08/DSC02458.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02461.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5b594f",
+     "large": "img/s08/DSC02461.jpg",
+     "thumb": "img/s08/DSC02461.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02470.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#666359",
+     "large": "img/s08/DSC02470.jpg",
+     "thumb": "img/s08/DSC02470.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02474.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#59574e",
+     "large": "img/s08/DSC02474.jpg",
+     "thumb": "img/s08/DSC02474.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02480.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#66645b",
+     "large": "img/s08/DSC02480.jpg",
+     "thumb": "img/s08/DSC02480.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02481.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#646158",
+     "large": "img/s08/DSC02481.jpg",
+     "thumb": "img/s08/DSC02481.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02482.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#71665a",
+     "large": "img/s08/DSC02482.jpg",
+     "thumb": "img/s08/DSC02482.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02486.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#665e53",
+     "large": "img/s08/DSC02486.jpg",
+     "thumb": "img/s08/DSC02486.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02487.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#645b50",
+     "large": "img/s08/DSC02487.jpg",
+     "thumb": "img/s08/DSC02487.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02495.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2e2d26",
+     "large": "img/s08/DSC02495.jpg",
+     "thumb": "img/s08/DSC02495.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02496.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2c2d26",
+     "large": "img/s08/DSC02496.jpg",
+     "thumb": "img/s08/DSC02496.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02505.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2e2e26",
+     "large": "img/s08/DSC02505.jpg",
+     "thumb": "img/s08/DSC02505.webp"
+    }
+   ]
+  },
+  {
+   "key": "s09",
+   "folder": "שמלה 07 - כחול נקודות ארוכה עם שסע",
+   "title": "שמלה 07 - כחול נקודות ארוכה עם שסע",
+   "nav": "07 כחול",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02510.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#44463e",
+     "large": "img/s09/DSC02510.jpg",
+     "thumb": "img/s09/DSC02510.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02513.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5b584f",
+     "large": "img/s09/DSC02513.jpg",
+     "thumb": "img/s09/DSC02513.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02521.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#555349",
+     "large": "img/s09/DSC02521.jpg",
+     "thumb": "img/s09/DSC02521.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02531.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#53544b",
+     "large": "img/s09/DSC02531.jpg",
+     "thumb": "img/s09/DSC02531.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02532.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#52544c",
+     "large": "img/s09/DSC02532.jpg",
+     "thumb": "img/s09/DSC02532.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02543.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#383830",
+     "large": "img/s09/DSC02543.jpg",
+     "thumb": "img/s09/DSC02543.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02544.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3d3c34",
+     "large": "img/s09/DSC02544.jpg",
+     "thumb": "img/s09/DSC02544.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02548.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#524e46",
+     "large": "img/s09/DSC02548.jpg",
+     "thumb": "img/s09/DSC02548.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02549.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#514d45",
+     "large": "img/s09/DSC02549.jpg",
+     "thumb": "img/s09/DSC02549.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02558.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3c413e",
+     "large": "img/s09/DSC02558.jpg",
+     "thumb": "img/s09/DSC02558.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02559.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3c403d",
+     "large": "img/s09/DSC02559.jpg",
+     "thumb": "img/s09/DSC02559.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02560.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3c403c",
+     "large": "img/s09/DSC02560.jpg",
+     "thumb": "img/s09/DSC02560.webp"
+    }
+   ]
+  },
+  {
+   "key": "s10",
+   "folder": "שמלה 08 - לבן שיפון מיני שרוולים רחבים",
+   "title": "שמלה 08 - לבן שיפון מיני שרוולים רחבים",
+   "nav": "08 לבן שיפון",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02581.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#40433f",
+     "large": "img/s10/DSC02581.jpg",
+     "thumb": "img/s10/DSC02581.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02590.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3a3c36",
+     "large": "img/s10/DSC02590.jpg",
+     "thumb": "img/s10/DSC02590.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02600.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3d3f3b",
+     "large": "img/s10/DSC02600.jpg",
+     "thumb": "img/s10/DSC02600.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02609.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#696860",
+     "large": "img/s10/DSC02609.jpg",
+     "thumb": "img/s10/DSC02609.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02614.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4d46",
+     "large": "img/s10/DSC02614.jpg",
+     "thumb": "img/s10/DSC02614.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02617.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6a685f",
+     "large": "img/s10/DSC02617.jpg",
+     "thumb": "img/s10/DSC02617.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02622.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5e6058",
+     "large": "img/s10/DSC02622.jpg",
+     "thumb": "img/s10/DSC02622.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02637.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6b6b61",
+     "large": "img/s10/DSC02637.jpg",
+     "thumb": "img/s10/DSC02637.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02639.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#61635b",
+     "large": "img/s10/DSC02639.jpg",
+     "thumb": "img/s10/DSC02639.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02643.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#272a23",
+     "large": "img/s10/DSC02643.jpg",
+     "thumb": "img/s10/DSC02643.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02652.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#1f2420",
+     "large": "img/s10/DSC02652.jpg",
+     "thumb": "img/s10/DSC02652.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02658.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#343833",
+     "large": "img/s10/DSC02658.jpg",
+     "thumb": "img/s10/DSC02658.webp"
+    }
+   ]
+  },
+  {
+   "key": "s11",
+   "folder": "שמלה 09 - שמנת נצנצים מיני כתפיות",
+   "title": "שמלה 09 - שמנת נצנצים מיני כתפיות",
+   "nav": "09 שמנת",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02720.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#43463f",
+     "large": "img/s11/DSC02720.jpg",
+     "thumb": "img/s11/DSC02720.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02722.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3b3d35",
+     "large": "img/s11/DSC02722.jpg",
+     "thumb": "img/s11/DSC02722.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02729.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3d3f38",
+     "large": "img/s11/DSC02729.jpg",
+     "thumb": "img/s11/DSC02729.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02742.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3d3e37",
+     "large": "img/s11/DSC02742.jpg",
+     "thumb": "img/s11/DSC02742.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02752.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#41453e",
+     "large": "img/s11/DSC02752.jpg",
+     "thumb": "img/s11/DSC02752.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02758.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#292b26",
+     "large": "img/s11/DSC02758.jpg",
+     "thumb": "img/s11/DSC02758.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02772.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#56534a",
+     "large": "img/s11/DSC02772.jpg",
+     "thumb": "img/s11/DSC02772.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02773.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#635e54",
+     "large": "img/s11/DSC02773.jpg",
+     "thumb": "img/s11/DSC02773.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02776.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#6a665c",
+     "large": "img/s11/DSC02776.jpg",
+     "thumb": "img/s11/DSC02776.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02781.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#59594e",
+     "large": "img/s11/DSC02781.jpg",
+     "thumb": "img/s11/DSC02781.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02782.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#34362e",
+     "large": "img/s11/DSC02782.jpg",
+     "thumb": "img/s11/DSC02782.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02796.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#434136",
+     "large": "img/s11/DSC02796.jpg",
+     "thumb": "img/s11/DSC02796.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02797.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#655c4e",
+     "large": "img/s11/DSC02797.jpg",
+     "thumb": "img/s11/DSC02797.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02804.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#2b2c26",
+     "large": "img/s11/DSC02804.jpg",
+     "thumb": "img/s11/DSC02804.webp"
+    }
+   ]
+  },
+  {
+   "key": "s02",
+   "folder": "ביחד - שמלה 08 + שמלה 09",
+   "title": "ביחד - שמלה 08 + שמלה 09",
+   "nav": "ביחד 08+09",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC02666.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4c4d47",
+     "large": "img/s02/DSC02666.jpg",
+     "thumb": "img/s02/DSC02666.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02668.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4d4f49",
+     "large": "img/s02/DSC02668.jpg",
+     "thumb": "img/s02/DSC02668.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02677.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#43433e",
+     "large": "img/s02/DSC02677.jpg",
+     "thumb": "img/s02/DSC02677.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02683.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#3e413a",
+     "large": "img/s02/DSC02683.jpg",
+     "thumb": "img/s02/DSC02683.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02684.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#54544d",
+     "large": "img/s02/DSC02684.jpg",
+     "thumb": "img/s02/DSC02684.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02704.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#393b35",
+     "large": "img/s02/DSC02704.jpg",
+     "thumb": "img/s02/DSC02704.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02706.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#43453f",
+     "large": "img/s02/DSC02706.jpg",
+     "thumb": "img/s02/DSC02706.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02709.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#40433d",
+     "large": "img/s02/DSC02709.jpg",
+     "thumb": "img/s02/DSC02709.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC02711.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#40423c",
+     "large": "img/s02/DSC02711.jpg",
+     "thumb": "img/s02/DSC02711.webp"
+    }
+   ]
+  },
+  {
+   "key": "s12",
+   "folder": "שמלה 10 - שחור תחרה ארוכה עם חיתוך",
+   "title": "שמלה 10 - שחור תחרה ארוכה עם חיתוך",
+   "nav": "10 שחור",
+   "items": [
+    {
+     "type": "photo",
+     "name": "DSC03117.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4b4e48",
+     "large": "img/s12/DSC03117.jpg",
+     "thumb": "img/s12/DSC03117.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03119.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#373b35",
+     "large": "img/s12/DSC03119.jpg",
+     "thumb": "img/s12/DSC03119.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03125.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5f5e54",
+     "large": "img/s12/DSC03125.jpg",
+     "thumb": "img/s12/DSC03125.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03134.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#505147",
+     "large": "img/s12/DSC03134.jpg",
+     "thumb": "img/s12/DSC03134.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03144.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5f6155",
+     "large": "img/s12/DSC03144.jpg",
+     "thumb": "img/s12/DSC03144.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03151.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#5d5d50",
+     "large": "img/s12/DSC03151.jpg",
+     "thumb": "img/s12/DSC03151.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03164.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#303429",
+     "large": "img/s12/DSC03164.jpg",
+     "thumb": "img/s12/DSC03164.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03165.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#303429",
+     "large": "img/s12/DSC03165.jpg",
+     "thumb": "img/s12/DSC03165.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03184.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#1e2623",
+     "large": "img/s12/DSC03184.jpg",
+     "thumb": "img/s12/DSC03184.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03196.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#1f2824",
+     "large": "img/s12/DSC03196.jpg",
+     "thumb": "img/s12/DSC03196.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03197.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#1c2421",
+     "large": "img/s12/DSC03197.jpg",
+     "thumb": "img/s12/DSC03197.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03208.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#4d4c44",
+     "large": "img/s12/DSC03208.jpg",
+     "thumb": "img/s12/DSC03208.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03211.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#484941",
+     "large": "img/s12/DSC03211.jpg",
+     "thumb": "img/s12/DSC03211.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03222.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#343833",
+     "large": "img/s12/DSC03222.jpg",
+     "thumb": "img/s12/DSC03222.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03226.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#45453e",
+     "large": "img/s12/DSC03226.jpg",
+     "thumb": "img/s12/DSC03226.webp"
+    },
+    {
+     "type": "photo",
+     "name": "DSC03228.jpg",
+     "w": 1365,
+     "h": 2048,
+     "color": "#32352f",
+     "large": "img/s12/DSC03228.jpg",
+     "thumb": "img/s12/DSC03228.webp"
+    }
+   ]
+  }
+ ]
+}
