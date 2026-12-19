@@ -268,7 +268,7 @@ function drawBar() {
   const x = $('button', { class: 'savebar-x', type: 'button', 'aria-label': 'ביטול', onclick: endJob, html: icon('close') });
   if (!ready) {
     bar.replaceChildren($('div', { class: 'savebar-row' }, $('div', { class: 'savebar-text' },
-      $('b', {}, (n === 1 ? 'מכין את התמונה באיכות מלאה' : `מכין ${files.length} מתוך ${n} באיכות מלאה`) + (job.total ? ` · ${Math.round(job.got / 1e6)} מתוך ${mb(job.total)}` : '')),
+      $('b', {}, (n === 1 ? 'מכין את התמונה' : `מכין ${files.length} מתוך ${n}`) + (job.total ? ` · ${Math.round(job.got / 1e6)}/${mb(job.total)}` : '')),
       $('div', { class: 'savebar-track' }, $('i', { style: `width:${Math.max(3, job.total ? Math.min(1, job.got / job.total) * 100 : files.length / n * 100)}%` }))), x));
   } else {
     const part = job.files.slice(job.from, job.from + job.chunk), rest = n > job.chunk;
@@ -277,8 +277,10 @@ function drawBar() {
   }
   bar.hidden = false; document.body.classList.add('has-savebar');
 }
-async function shareNow() {
+async function shareNow(e) {
   const part = job.files.slice(job.from, job.from + job.chunk);
+  const span = e?.currentTarget?.querySelector('span'), was = span?.textContent;
+  if (span) span.textContent = 'פותח את חלון השמירה…'; // לוקח לאייפון כמה שניות עם הרבה תמונות
   try {
     await navigator.share({ files: part });
     job.from += part.length;
@@ -290,7 +292,7 @@ async function shareNow() {
     if (err.name === 'AbortError') return;
     if (job.chunk > 20) { job.chunk = 20; drawBar(); return toast('הטלפון לא קיבל את כולן בבת אחת. ממשיכים בחבילות של 20.'); }
     toast('השמירה לא הצליחה. אפשר ללחוץ שוב.');
-  }
+  } finally { if (span?.isConnected) span.textContent = was; }
 }
 async function startSave(items) {
   if (job) return toast('הורדה קודמת עוד בהכנה. אפשר לבטל אותה ב-X למטה.');
