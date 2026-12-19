@@ -302,7 +302,7 @@ async function startSave(items) {
   drawBar();
   try {
     const out = new Array(items.length);
-    await pool(items, 3, async (it, i) => { // 3 במקביל: כל קובץ נגמר מהר יותר, ורואים התקדמות כבר מההתחלה
+    await pool(items, 8, async (it, i) => { // 8 במקביל: גוגל מחכה כחצי שנייה לפני כל קובץ, ובמקביל ההמתנות חופפות (נמדד: פי 2 מהר יותר מ-3)
       out[i] = await getFile(it, me.ctrl.signal, onBytes);
       if (!canShareFiles) saveFile(out[i]); // אנדרואיד ומחשב: כל קובץ נשמר ברגע שהוא מגיע
       me.files.push(out[i]); if (job === me) drawBar();
