@@ -96,7 +96,7 @@ const sections = [];
 const usedKeys = new Set(prev?.sections.map(s => s.key) || []);
 const freeKey = () => { for (let k = 1; ; k++) { const key = `s${String(k).padStart(2, '0')}`; if (!usedKeys.has(key)) { usedKeys.add(key); return key; } } };
 for (const folder of dirs) {
-  const files = (await fs.readdir(path.join(args.src, folder))).filter(f => PHOTO.test(f) || VIDEO.test(f))
+  const files = (await fs.readdir(path.join(args.src, folder))).filter(f => !f.startsWith('.') && (PHOTO.test(f) || VIDEO.test(f)))
     .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   if (!files.length) continue;
   const old = prev?.sections.find(s => s.folder === folder);
@@ -130,7 +130,7 @@ if (!sections.length) { console.error('לא נמצאו תמונות בתת-תי�
 let drive = prev?.drive || null;
 if (args.drive) {
   const remote = DRIVE_REMOTE + args.drive;
-  const opts = ['--transfers', '8', '--checkers', '16', '--drive-chunk-size', '64M', '--fast-list'];
+  const opts = ['--transfers', '8', '--checkers', '16', '--drive-chunk-size', '64M', '--fast-list', '--checksum']; // checksum: לא מעלה שוב קבצים זהים
   console.log('מעלה מקור לדרייב…');
   // sync: מה שהוסר מהגלריה יורד גם מהדרייב. רק תמונות וסרטונים בתיקיות החלקים.
   const media = ['--filter', '- ZIP - הורדה/**', '--filter', '- .*', ...dirs.flatMap(d => ['--filter', `+ /${d.replace(/[\\*?[\]{}]/g, '\\$&')}/*.{jpg,jpeg,JPG,JPEG,png,PNG,heic,HEIC,tif,tiff,TIF,TIFF,mp4,MP4,mov,MOV,m4v,M4V}`]), '--filter', '- **'];

@@ -81,7 +81,8 @@ a { color: inherit; }
 /* ---------- לייטבוקס ---------- */
 .pswp { direction: ltr; --pswp-bg: #05090D; --pswp-icon-color: #fff; --pswp-icon-color-secondary: rgba(0,0,0,.4); }
 .pswp__button--nv-download { display: grid; place-items: center; width: 50px; height: 60px; }
-.pswp__button--nv-download svg { width: 24px; height: 24px; color: #fff; }
+.pswp__button--nv-download svg { width: 24px; height: 24px; color: #fff; transition: opacity .2s ease-out; }
+.pswp__button--nv-download.is-loading svg { opacity: .35; }
 .pswp__nv-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 16px calc(16px + var(--safe-b)); text-align: center; direction: rtl; font-size: 14px; color: #C9D3DA;
   background: linear-gradient(to top, rgba(0,0,0,.6), transparent); pointer-events: none; transition: opacity .2s ease-out; }
 .pswp--ui-visible .pswp__nv-caption { opacity: 1; }

@@ -35,7 +35,7 @@ const canShareFiles = (() => {
   catch { return false; }
 })();
 const plural = (n, one, many) => n === 1 ? one : `${n.toLocaleString('he-IL')} ${many}`;
-const SHARE_CHUNK = 20;
+const SHARE_CHUNK = 10; // מקור באיכות מלאה ~5MB לתמונה: 10 בכל פעם כדי לא להעמיס על הטלפון
 
 const app = document.getElementById('app');
 let G;
@@ -145,14 +145,18 @@ lightbox.on('pointerDown', e => {
   const v = e.originalEvent.target.closest?.('.pswp-video video');
   if (v && e.originalEvent.clientY > v.getBoundingClientRect().bottom - 64) e.preventDefault();
 });
+// מכינים מראש את המקור של התמונה שמסתכלים עליה, כדי שהשמירה לטלפון תהיה בלחיצה אחת
+let dwell;
+lightbox.on('change', () => { clearTimeout(dwell); if (canShareFiles) dwell = setTimeout(() => lightbox.pswp && fileEntry(lightbox.pswp.currIndex), 1200); });
+lightbox.on('close', () => clearTimeout(dwell));
 const pauseVideos = () => document.querySelectorAll('.pswp video').forEach(v => v.pause());
 lightbox.on('change', pauseVideos);
 lightbox.on('close', pauseVideos);
 lightbox.on('uiRegister', () => {
   const ui = lightbox.pswp.ui;
   ui.registerElement({
-    name: 'nv-download', order: 8, isButton: true, tagName: 'button', title: 'הורדה',
-    html: icon('download'), onClick: (e, el, pswp) => openItemSheet(all[pswp.currIndex]),
+    name: 'nv-download', order: 8, isButton: true, tagName: 'button', title: canShareFiles ? 'שמירה לתמונות בטלפון' : 'הורדה באיכות מלאה',
+    html: icon('download'), onClick: (e, el, pswp) => quickSave(pswp.currIndex, el),
   });
   ui.registerElement({
     name: 'nv-caption', order: 9, appendTo: 'root',
@@ -209,10 +213,11 @@ const action = ({ ic, label, sub, href, download, onclick, primary }) => {
 const fileName = it => it.name.replace(/\.[^.]+$/, it.type === 'video' ? '.mp4' : '.jpg');
 async function toFiles(items, signal) {
   return Promise.all(items.map(async it => {
-    const r = await fetch(it.type === 'video' ? it.src : it.large, { signal });
+    const r = await fetch(it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, { signal });
     if (!r.ok) throw new Error(r.status);
     const blob = await r.blob();
-    return new File([blob], fileName(it), { type: blob.type || (it.type === 'video' ? 'video/mp4' : 'image/jpeg') });
+    const type = it.type === 'video' ? 'video/mp4' : 'image/jpeg';
+    return new File([blob], it.drive ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : type });
   }));
 }
 function shareButton(items) {
@@ -223,7 +228,7 @@ function shareButton(items) {
     const chunk = items.slice(from, from + SHARE_CHUNK);
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
     btn.querySelector('small').textContent = 'מכין את הקבצים…';
-    ready = toFiles(chunk, sheetAbort?.signal).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
+    ready = toFiles(chunk, sheetAbort?.signal).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'באיכות מלאה. בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
       err => { btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'ההכנה נכשלה. לחיצה תנסה שוב.'; btn.disabled = false; ready = null; throw err; });
     ready.catch(() => {});
   };
@@ -245,10 +250,41 @@ function shareButton(items) {
 }
 // אנדרואיד: מורידים את התמונות (2048) אחת אחרי השנייה לתיקיית ההורדות, שמופיעה בגלריה
 function downloadButton(items) {
-  return action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'איכות גבוהה, נשמר בגלריה של הטלפון', primary: true, onclick: () => {
-    items.forEach((it, k) => setTimeout(() => { const a = $('a', { href: it.type === 'video' ? it.src : it.large, download: fileName(it) }); document.body.append(a); a.click(); a.remove(); }, k * 350));
+  return action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'באיכות מלאה, נשמר בגלריה של הטלפון', primary: true, onclick: () => {
+    items.forEach((it, k) => setTimeout(() => { const a = $('a', { href: it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, download: fileName(it) }); document.body.append(a); a.click(); a.remove(); }, k * 350));
     toast(items.length === 1 ? 'ההורדה התחילה.' : `מוריד ${items.length} קבצים. אם הטלפון שואל, מאשרים הורדה של כמה קבצים.`);
   } });
+}
+
+const fileCache = new Map();
+function fileEntry(i) {
+  let e = fileCache.get(i);
+  if (!e) {
+    e = { file: null };
+    e.p = toFiles([all[i]]).then(([f]) => (e.file = f), err => { fileCache.delete(i); throw err; });
+    e.p.catch(() => {});
+    fileCache.set(i, e);
+    if (fileCache.size > 6) fileCache.delete(fileCache.keys().next().value);
+  }
+  return e;
+}
+async function quickSave(i, el) {
+  const it = all[i];
+  if (!canShareFiles) { // אנדרואיד ומחשב: הורדה ישירה של המקור
+    const a = $('a', { href: it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, download: fileName(it) });
+    document.body.append(a); a.click(); a.remove();
+    return toast('ההורדה התחילה, באיכות מלאה.');
+  }
+  const e = fileEntry(i);
+  if (e.file) {
+    try { await navigator.share({ files: [e.file] }); toast('נשמר. התמונה באפליקציית התמונות.'); }
+    catch (err) { if (err.name !== 'AbortError') toast('השמירה לא הצליחה. אפשר ללחוץ שוב.'); }
+    return;
+  }
+  el.classList.add('is-loading');
+  toast('מכין את התמונה באיכות מלאה…');
+  e.p.then(() => toast('מוכן. לחיצה נוספת שומרת לתמונות.'), () => toast('ההכנה נכשלה. בודקים את החיבור ולוחצים שוב.'))
+    .finally(() => el.classList.remove('is-loading'));
 }
 
 function openItemSheet(it) {
