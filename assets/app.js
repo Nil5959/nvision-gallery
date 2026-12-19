@@ -223,19 +223,20 @@ async function pool(items, size, fn) {
   await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => { while (next < items.length) { const i = next++; await fn(items[i], i); } }));
 }
 async function getFile(it, signal) {
-  const url = it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large;
+  // תמונות: המקור המלא דרך lh3 של גוגל (מאפשר משיכה מהאתר; drive.usercontent חוסם). וידאו: מהאתר
+  const url = it.type === 'video' ? it.src : it.drive ? `https://lh3.googleusercontent.com/d/${it.drive}=s0` : it.large;
   let r;
   for (let attempt = 0; attempt < 2; attempt++) {
-    try { r = await fetch(url, { signal }); if (r.ok) break; } catch (err) { if (err.name === 'AbortError' || attempt) throw err; }
+    try { r = await fetch(url, { signal, credentials: 'omit' }); if (r.ok) break; } catch (err) { if (err.name === 'AbortError' || attempt) throw err; }
     await new Promise(ok => setTimeout(ok, 800));
   }
   {
     if (!r?.ok) throw new Error(r?.status || 'fetch');
     const blob = await r.blob();
     // דרייב לפעמים מחזיר דף HTML (מכסה/סריקה) עם 200: אז לוקחים את העותק 2048 מהאתר ולא קובץ שבור
-    if (it.drive && blob.type.startsWith('text/')) return getFile({ ...it, drive: null }, signal);
+    if (it.drive && it.type !== 'video' && !blob.type.startsWith('image/')) return getFile({ ...it, drive: null }, signal);
     const type = it.type === 'video' ? 'video/mp4' : 'image/jpeg';
-    return new File([blob], it.drive ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : type });
+    return new File([blob], it.drive && it.type !== 'video' ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : type });
   }
 }
 function shareButton(items) {
@@ -274,11 +275,23 @@ function shareButton(items) {
   return btn;
 }
 // אנדרואיד: מורידים את התמונות (2048) אחת אחרי השנייה לתיקיית ההורדות, שמופיעה בגלריה
+function saveFile(f) {
+  const url = URL.createObjectURL(f), a = $('a', { href: url, download: f.name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
 function downloadButton(items) {
-  return action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'באיכות מלאה, נשמר בגלריה של הטלפון', primary: true, onclick: () => {
-    items.forEach((it, k) => setTimeout(() => { const a = $('a', { href: it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, download: fileName(it) }); document.body.append(a); a.click(); a.remove(); }, k * 350));
-    toast(items.length === 1 ? 'ההורדה התחילה.' : `מוריד ${items.length} קבצים. אם הטלפון שואל, מאשרים הורדה של כמה קבצים.`);
+  const btn = action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'באיכות מלאה, נשמר בגלריה של הטלפון', primary: true, onclick: async () => {
+    const small = btn.querySelector('small'), was = small.textContent;
+    btn.disabled = true;
+    try {
+      let k = 0;
+      await pool(items, 6, async it => { saveFile(await getFile(it, sheetAbort?.signal)); small.textContent = `ירדו ${++k} מתוך ${items.length}…`; });
+      toast(items.length === 1 ? 'ירד לטלפון.' : `ירדו ${items.length} קבצים לטלפון.`);
+    } catch (err) { if (err.name !== 'AbortError') toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.'); }
+    finally { small.textContent = was; btn.disabled = false; }
   } });
+  return btn;
 }
 
 // מחשב: האתר בונה ZIP של החלק מהקבצים המקוריים (דרייב מאפשר למשוך אותם), בלי דחיסה
@@ -338,10 +351,12 @@ function fileEntry(i) {
 }
 async function quickSave(i, el) {
   const it = all[i];
-  if (!canShareFiles) { // אנדרואיד ומחשב: הורדה ישירה של המקור
-    const a = $('a', { href: it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, download: fileName(it) });
-    document.body.append(a); a.click(); a.remove();
-    return toast('ההורדה התחילה, באיכות מלאה.');
+  if (!canShareFiles) { // אנדרואיד ומחשב: מושכים את המקור ושומרים
+    el.classList.add('is-loading'); toast('מוריד באיכות מלאה…');
+    try { saveFile(await getFile(it)); toast('ירד, באיכות מלאה.'); }
+    catch { toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.'); }
+    finally { el.classList.remove('is-loading'); }
+    return;
   }
   const e = fileEntry(i);
   if (e.file) {
