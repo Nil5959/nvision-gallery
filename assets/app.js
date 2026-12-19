@@ -222,7 +222,7 @@ async function pool(items, size, fn) {
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => { while (next < items.length) { const i = next++; await fn(items[i], i); } }));
 }
-async function getFile(it, signal) {
+async function getFile(it, signal, onBytes) {
   // תמונות: המקור המלא דרך lh3 של גוגל (drive.usercontent חוסם משיכה מהאתר). וידאו: מהאתר
   const full = it.type !== 'video' && it.drive;
   const url = it.type === 'video' ? it.src : full ? `https://lh3.googleusercontent.com/d/${it.drive}=s0` : it.large;
@@ -230,21 +230,27 @@ async function getFile(it, signal) {
     for (let attempt = 0; ; attempt++) {
       const ctl = new AbortController(), stop = () => ctl.abort();
       signal?.addEventListener('abort', stop);
-      const timer = setTimeout(stop, full ? 30000 : 90000); // מקור שלא הגיע תוך 30 שניות: עוברים לעותק מהאתר
+      // נתקע (20 שניות בלי אף בייט): עוברים לעותק מהאתר. חיבור איטי שמתקדם ממשיך עד הסוף
+      let timer = setTimeout(stop, 20000);
+      const alive = () => { clearTimeout(timer); timer = setTimeout(stop, 20000); };
+      let got = 0;
       try {
         const r = await fetch(url, { signal: ctl.signal, credentials: 'omit' });
         if (!r.ok) throw new Error(r.status);
-        const blob = await r.blob();
+        const parts = [], reader = r.body.getReader();
+        for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onBytes?.(value.length); alive(); }
+        const blob = new Blob(parts, { type: r.headers.get('content-type') || '' });
         if (full && !blob.type.startsWith('image/')) throw new Error('not-image');
         return new File([blob], full ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : it.type === 'video' ? 'video/mp4' : 'image/jpeg' });
       } catch (err) {
+        onBytes?.(-got); // מה שירד מהניסיון שנכשל לא נספר
         if (signal?.aborted) throw err;
         if (attempt || full) throw err;
       } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
     }
   } catch (err) {
     if (signal?.aborted || !full) throw err;
-    const f = await getFile({ ...it, drive: null }, signal); // גיבוי: 2048 מהאתר
+    const f = await getFile({ ...it, drive: null }, signal, onBytes); // גיבוי: 2048 מהאתר
     f.reduced = true;
     return f;
   }
@@ -262,8 +268,8 @@ function drawBar() {
   const x = $('button', { class: 'savebar-x', type: 'button', 'aria-label': 'ביטול', onclick: endJob, html: icon('close') });
   if (!ready) {
     bar.replaceChildren($('div', { class: 'savebar-row' }, $('div', { class: 'savebar-text' },
-      $('b', {}, n === 1 ? 'מכין את התמונה באיכות מלאה' : `מכין ${files.length} מתוך ${n} באיכות מלאה`),
-      $('div', { class: 'savebar-track' }, $('i', { style: `width:${Math.max(4, files.length / n * 100)}%` }))), x));
+      $('b', {}, (n === 1 ? 'מכין את התמונה באיכות מלאה' : `מכין ${files.length} מתוך ${n} באיכות מלאה`) + (job.total ? ` · ${Math.round(job.got / 1e6)} מתוך ${mb(job.total)}` : '')),
+      $('div', { class: 'savebar-track' }, $('i', { style: `width:${Math.max(3, job.total ? Math.min(1, job.got / job.total) * 100 : files.length / n * 100)}%` }))), x));
   } else {
     const part = job.files.slice(job.from, job.from + job.chunk), rest = n > job.chunk;
     const label = n === 1 ? 'שמירה לטלפון' : rest ? `שמירת ${job.from + 1}–${job.from + part.length} מתוך ${n}` : `שמירת ${n} ${items.some(i => i.type === 'video') ? 'קבצים' : 'תמונות'} לטלפון`;
@@ -288,12 +294,14 @@ async function shareNow() {
 }
 async function startSave(items) {
   if (job) return toast('הורדה קודמת עוד בהכנה. אפשר לבטל אותה ב-X למטה.');
-  const me = job = { items, files: [], ready: false, from: 0, chunk: 60, ctrl: new AbortController() };
+  const me = job = { items, files: [], ready: false, from: 0, chunk: 60, ctrl: new AbortController(), got: 0, total: items.reduce((a, it) => a + (it.size || 0), 0) };
+  let paint = 0;
+  const onBytes = k => { me.got += k; if (job === me && performance.now() - paint > 250) { paint = performance.now(); drawBar(); } };
   drawBar();
   try {
     const out = new Array(items.length);
-    await pool(items, 4, async (it, i) => {
-      out[i] = await getFile(it, me.ctrl.signal);
+    await pool(items, 3, async (it, i) => { // 3 במקביל: כל קובץ נגמר מהר יותר, ורואים התקדמות כבר מההתחלה
+      out[i] = await getFile(it, me.ctrl.signal, onBytes);
       if (!canShareFiles) saveFile(out[i]); // אנדרואיד ומחשב: כל קובץ נשמר ברגע שהוא מגיע
       me.files.push(out[i]); if (job === me) drawBar();
     });
