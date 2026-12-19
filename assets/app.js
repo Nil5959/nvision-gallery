@@ -26,8 +26,9 @@ const icon = name => {
 };
 const mb = bytes => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 const driveUrl = id => `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;
-const isTouch = matchMedia('(pointer: coarse)').matches;
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const testIOS = location.hash === '#test-ios'; // לבדיקה במחשב בלבד
+const isTouch = testIOS || matchMedia('(pointer: coarse)').matches;
+const isIOS = testIOS || /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = isTouch && !isIOS;
 // רק באייפון חלון השיתוף כולל "שמירת תמונות". באנדרואיד מורידים קבצים רגיל.
 const canShareFiles = (() => {
@@ -35,7 +36,6 @@ const canShareFiles = (() => {
   catch { return false; }
 })();
 const plural = (n, one, many) => n === 1 ? one : `${n.toLocaleString('he-IL')} ${many}`;
-const SHARE_CHUNK = 60; // כל השמלה בבת אחת (הכי גדולה: 54), באיכות מלאה ~5MB לתמונה
 
 const app = document.getElementById('app');
 let G;
@@ -147,7 +147,7 @@ lightbox.on('pointerDown', e => {
 });
 // מכינים מראש את המקור של התמונה שמסתכלים עליה, כדי שהשמירה לטלפון תהיה בלחיצה אחת
 let dwell;
-lightbox.on('change', () => { clearTimeout(dwell); if (canShareFiles) dwell = setTimeout(() => lightbox.pswp && fileEntry(lightbox.pswp.currIndex), 1200); });
+lightbox.on('change', () => { clearTimeout(dwell); if (canShareFiles) dwell = setTimeout(() => lightbox.pswp && fileEntry(lightbox.pswp.currIndex), 500); });
 lightbox.on('close', () => clearTimeout(dwell));
 const pauseVideos = () => document.querySelectorAll('.pswp video').forEach(v => v.pause());
 lightbox.on('change', pauseVideos);
@@ -156,7 +156,7 @@ lightbox.on('uiRegister', () => {
   const ui = lightbox.pswp.ui;
   ui.registerElement({
     name: 'nv-download', order: 8, isButton: true, tagName: 'button', title: canShareFiles ? 'שמירה לתמונות בטלפון' : 'הורדה באיכות מלאה',
-    html: icon('download'), onClick: (e, el, pswp) => quickSave(pswp.currIndex, el),
+    html: icon('download'), onClick: (e, el, pswp) => quickSave(pswp.currIndex),
   });
   ui.registerElement({
     name: 'nv-caption', order: 9, appendTo: 'root',
@@ -223,77 +223,93 @@ async function pool(items, size, fn) {
   await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => { while (next < items.length) { const i = next++; await fn(items[i], i); } }));
 }
 async function getFile(it, signal) {
-  // תמונות: המקור המלא דרך lh3 של גוגל (מאפשר משיכה מהאתר; drive.usercontent חוסם). וידאו: מהאתר
-  const url = it.type === 'video' ? it.src : it.drive ? `https://lh3.googleusercontent.com/d/${it.drive}=s0` : it.large;
-  let r;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try { r = await fetch(url, { signal, credentials: 'omit' }); if (r.ok) break; } catch (err) { if (err.name === 'AbortError' || attempt) throw err; }
-    await new Promise(ok => setTimeout(ok, 800));
-  }
-  {
-    if (!r?.ok) throw new Error(r?.status || 'fetch');
-    const blob = await r.blob();
-    // דרייב לפעמים מחזיר דף HTML (מכסה/סריקה) עם 200: אז לוקחים את העותק 2048 מהאתר ולא קובץ שבור
-    if (it.drive && it.type !== 'video' && !blob.type.startsWith('image/')) return getFile({ ...it, drive: null }, signal);
-    const type = it.type === 'video' ? 'video/mp4' : 'image/jpeg';
-    return new File([blob], it.drive && it.type !== 'video' ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : type });
-  }
-}
-function shareButton(items) {
-  let from = 0, ready = null, btn, chunk = SHARE_CHUNK;
-  const label = () => items.length <= chunk ? (items.length === 1 ? 'שמירה לתמונות בטלפון' : `שמירת ${items.length} תמונות לטלפון`)
-    : `שמירה לטלפון: ${from + 1}–${Math.min(from + chunk, items.length)} מתוך ${items.length}`;
-  const prep = () => {
-    const part = items.slice(from, from + chunk);
-    btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
-    btn.querySelector('small').textContent = 'מכין את הקבצים…';
-    const small = btn.querySelector('small');
-    ready = toFiles(part, sheetAbort?.signal, (k, t) => { if (t > 1) small.textContent = `מכין ${k} מתוך ${t} באיכות מלאה…`; }).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'באיכות מלאה. בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
-      err => { btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'ההכנה נכשלה. לחיצה תנסה שוב.'; btn.disabled = false; ready = null; throw err; });
-    ready.catch(() => {});
-  };
-  btn = action({ ic: 'phone', label: label(), sub: items.some(i => i.type === 'video') ? 'לחיצה מכינה את הקובץ' : ' ', primary: true, onclick: async () => {
-    if (!ready) return prep();
-    try {
-      await navigator.share({ files: await ready });
-      from += chunk;
-      if (from >= items.length) { toast('נשמר. התמונות נמצאות באפליקציית התמונות.'); from = 0; }
-      else toast(`נשמרו ${from} מתוך ${items.length}. ממשיכים בלחיצה הבאה.`);
-      btn.querySelector('b').textContent = label();
-      prep();
-    } catch (err) {
-      if (err.name === 'AbortError') return;
-      if (chunk > 20) { // הטלפון לא עמד בכל הקבצים בבת אחת: ממשיכים בחבילות של 20 מאותם קבצים
-        chunk = 20; ready = ready.then(f => f.slice(0, chunk));
-        btn.querySelector('b').textContent = label();
-        return toast('נעבור לחבילות של 20. לחיצה נוספת שומרת.');
-      }
-      toast('השמירה לא הצליחה. אפשר לנסות שוב.');
+  // תמונות: המקור המלא דרך lh3 של גוגל (drive.usercontent חוסם משיכה מהאתר). וידאו: מהאתר
+  const full = it.type !== 'video' && it.drive;
+  const url = it.type === 'video' ? it.src : full ? `https://lh3.googleusercontent.com/d/${it.drive}=s0` : it.large;
+  try {
+    for (let attempt = 0; ; attempt++) {
+      const ctl = new AbortController(), stop = () => ctl.abort();
+      signal?.addEventListener('abort', stop);
+      const timer = setTimeout(stop, full ? 30000 : 90000); // מקור שלא הגיע תוך 30 שניות: עוברים לעותק מהאתר
+      try {
+        const r = await fetch(url, { signal: ctl.signal, credentials: 'omit' });
+        if (!r.ok) throw new Error(r.status);
+        const blob = await r.blob();
+        if (full && !blob.type.startsWith('image/')) throw new Error('not-image');
+        return new File([blob], full ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : it.type === 'video' ? 'video/mp4' : 'image/jpeg' });
+      } catch (err) {
+        if (signal?.aborted) throw err;
+        if (attempt || full) throw err;
+      } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
     }
-  } });
-  if (!items.some(i => i.type === 'video')) queueMicrotask(prep);
-  return btn;
+  } catch (err) {
+    if (signal?.aborted || !full) throw err;
+    const f = await getFile({ ...it, drive: null }, signal); // גיבוי: 2048 מהאתר
+    f.reduced = true;
+    return f;
+  }
 }
-// אנדרואיד: מורידים את התמונות (2048) אחת אחרי השנייה לתיקיית ההורדות, שמופיעה בגלריה
+
+// הורדה ברקע: פס התקדמות למטה, ממשיכים לגלול. באייפון, כשהכל מוכן הפס הופך לכפתור שמירה
+// (אייפון פותח את חלון השמירה רק מלחיצה של המשתמש, לא לבד אחרי שההכנה נגמרת)
+const bar = $('div', { class: 'savebar', role: 'status', 'aria-live': 'polite', hidden: true });
+document.body.append(bar);
+let job = null;
+function endJob() { job?.ctrl.abort(); job = null; bar.hidden = true; bar.replaceChildren(); document.body.classList.remove('has-savebar'); }
+function drawBar() {
+  if (!job) return;
+  const { items, files, ready } = job, n = items.length;
+  const x = $('button', { class: 'savebar-x', type: 'button', 'aria-label': 'ביטול', onclick: endJob, html: icon('close') });
+  if (!ready) {
+    bar.replaceChildren($('div', { class: 'savebar-row' }, $('div', { class: 'savebar-text' },
+      $('b', {}, n === 1 ? 'מכין את התמונה באיכות מלאה' : `מכין ${files.length} מתוך ${n} באיכות מלאה`),
+      $('div', { class: 'savebar-track' }, $('i', { style: `width:${Math.max(4, files.length / n * 100)}%` }))), x));
+  } else {
+    const part = job.files.slice(job.from, job.from + job.chunk), rest = n > job.chunk;
+    const label = n === 1 ? 'שמירה לטלפון' : rest ? `שמירת ${job.from + 1}–${job.from + part.length} מתוך ${n}` : `שמירת ${n} ${items.some(i => i.type === 'video') ? 'קבצים' : 'תמונות'} לטלפון`;
+    bar.replaceChildren($('div', { class: 'savebar-row' }, $('button', { class: 'savebar-go', type: 'button', onclick: shareNow, html: icon('phone') + `<span>${label}</span>` }), x));
+  }
+  bar.hidden = false; document.body.classList.add('has-savebar');
+}
+async function shareNow() {
+  const part = job.files.slice(job.from, job.from + job.chunk);
+  try {
+    await navigator.share({ files: part });
+    job.from += part.length;
+    if (job.from >= job.files.length) {
+      const low = job.files.filter(f => f.reduced).length;
+      endJob(); toast(low ? `נשמר. ${low} תמונות נשמרו בגודל מוקטן כי החיבור היה איטי.` : 'נשמר. התמונות באפליקציית התמונות.');
+    } else drawBar();
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    if (job.chunk > 20) { job.chunk = 20; drawBar(); return toast('הטלפון לא קיבל את כולן בבת אחת. ממשיכים בחבילות של 20.'); }
+    toast('השמירה לא הצליחה. אפשר ללחוץ שוב.');
+  }
+}
+async function startSave(items) {
+  if (job) return toast('הורדה קודמת עוד בהכנה. אפשר לבטל אותה ב-X למטה.');
+  const me = job = { items, files: [], ready: false, from: 0, chunk: 60, ctrl: new AbortController() };
+  drawBar();
+  try {
+    const out = new Array(items.length);
+    await pool(items, 4, async (it, i) => {
+      out[i] = await getFile(it, me.ctrl.signal);
+      if (!canShareFiles) saveFile(out[i]); // אנדרואיד ומחשב: כל קובץ נשמר ברגע שהוא מגיע
+      me.files.push(out[i]); if (job === me) drawBar();
+    });
+    if (job !== me) return;
+    if (!canShareFiles) { endJob(); return toast(items.length === 1 ? 'ירד באיכות מלאה.' : `ירדו ${items.length} קבצים באיכות מלאה.`); }
+    me.files = out; me.ready = true; drawBar();
+  } catch (err) {
+    if (job !== me) return;
+    endJob(); toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.');
+  }
+}
 function saveFile(f) {
   const url = URL.createObjectURL(f), a = $('a', { href: url, download: f.name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-function downloadButton(items) {
-  const btn = action({ ic: 'phone', label: items.length === 1 ? 'הורדה לטלפון' : `הורדת ${items.length} תמונות לטלפון`, sub: 'באיכות מלאה, נשמר בגלריה של הטלפון', primary: true, onclick: async () => {
-    const small = btn.querySelector('small'), was = small.textContent;
-    btn.disabled = true;
-    try {
-      let k = 0;
-      await pool(items, 6, async it => { saveFile(await getFile(it, sheetAbort?.signal)); small.textContent = `ירדו ${++k} מתוך ${items.length}…`; });
-      toast(items.length === 1 ? 'ירד לטלפון.' : `ירדו ${items.length} קבצים לטלפון.`);
-    } catch (err) { if (err.name !== 'AbortError') toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.'); }
-    finally { small.textContent = was; btn.disabled = false; }
-  } });
-  return btn;
-}
-
 // מחשב: האתר בונה ZIP של החלק מהקבצים המקוריים (דרייב מאפשר למשוך אותם), בלי דחיסה
 const CRC = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 function crc32(u8) { let c = ~0; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return ~c >>> 0; }
@@ -342,37 +358,26 @@ function fileEntry(i) {
   let e = fileCache.get(i);
   if (!e) {
     e = { file: null };
-    e.p = toFiles([all[i]]).then(([f]) => (e.file = f), err => { fileCache.delete(i); throw err; });
+    e.p = getFile(all[i]).then(f => (e.file = f), err => { fileCache.delete(i); throw err; });
     e.p.catch(() => {});
     fileCache.set(i, e);
     if (fileCache.size > 6) fileCache.delete(fileCache.keys().next().value);
   }
   return e;
 }
-async function quickSave(i, el) {
-  const it = all[i];
-  if (!canShareFiles) { // אנדרואיד ומחשב: מושכים את המקור ושומרים
-    el.classList.add('is-loading'); toast('מוריד באיכות מלאה…');
-    try { saveFile(await getFile(it)); toast('ירד, באיכות מלאה.'); }
-    catch { toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.'); }
-    finally { el.classList.remove('is-loading'); }
-    return;
-  }
-  const e = fileEntry(i);
-  if (e.file) {
+async function quickSave(i) {
+  const e = canShareFiles && fileCache.get(i);
+  if (e?.file) {
     try { await navigator.share({ files: [e.file] }); toast('נשמר. התמונה באפליקציית התמונות.'); }
     catch (err) { if (err.name !== 'AbortError') toast('השמירה לא הצליחה. אפשר ללחוץ שוב.'); }
     return;
   }
-  el.classList.add('is-loading');
-  toast('מכין את התמונה באיכות מלאה…');
-  e.p.then(() => toast('מוכן. לחיצה נוספת שומרת לתמונות.'), () => toast('ההכנה נכשלה. בודקים את החיבור ולוחצים שוב.'))
-    .finally(() => el.classList.remove('is-loading'));
+  startSave([all[i]]);
 }
 
 function openSectionSheet(s) {
   openSheet(s.title, counts(s.items), [
-    canShareFiles ? shareButton(s.items) : isAndroid && downloadButton(s.items),
+    isTouch && action({ ic: 'phone', label: `${canShareFiles ? 'שמירת' : 'הורדת'} ${counts(s.items)} לטלפון`, sub: 'באיכות מלאה. מכין ברקע, אפשר להמשיך לגלול', primary: true, onclick: () => { closeSheet(); startSave(s.items); } }),
     !isTouch && zipButton(s),
     s.driveFolder && action({ ic: 'folder', label: 'פתיחה בגוגל דרייב', sub: 'כל קובץ בנפרד, באיכות מלאה', href: s.driveFolder }),
   ]);
