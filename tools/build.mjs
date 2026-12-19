@@ -135,15 +135,14 @@ if (args.drive) {
   // sync: מה שהוסר מהגלריה יורד גם מהדרייב. רק תמונות וסרטונים בתיקיות החלקים.
   const media = ['--filter', '- ZIP - הורדה/**', '--filter', '- .*', ...dirs.flatMap(d => ['--filter', `+ /${d.replace(/[\\*?[\]{}]/g, '\\$&')}/*.{jpg,jpeg,JPG,JPEG,png,PNG,heic,HEIC,tif,tiff,TIF,TIFF,mp4,MP4,mov,MOV,m4v,M4V}`]), '--filter', '- **'];
   await run('rclone', ['sync', args.src, remote, ...media, ...opts], { maxBuffer: 1e8 });
-  // ZIP לכל חלק ולכל הגלריה (בלי דחיסה: JPEG כבר דחוס)
+  // ZIP אחד של כל הגלריה (בלי דחיסה: JPEG כבר דחוס). הורדה של חלק אחד נבנית באתר עצמו.
   const zdir = path.join(os.tmpdir(), `nv-zip-${id}`);
-  await fs.mkdir(zdir, { recursive: true });
+  await fs.rm(zdir, { recursive: true, force: true }); await fs.mkdir(zdir, { recursive: true });
   const allName = `${(args.client || prev?.client || 'גלריה').replaceAll('/', '-')} - הכל.zip`;
   // bsdtar עם UTF-8: שמות בעברית נפתחים נכון גם בווינדוס
   const zip = (out, entries) => run('bsdtar', ['-a', '-cf', out, '--options', 'zip:compression=store', '--exclude', '.*',
     ...entries], { cwd: args.src, maxBuffer: 1e8, env: { ...process.env, LC_ALL: 'en_US.UTF-8' } });
   const onlyMedia = s => s.items.map(it => `${s.folder}/${it.name}`);
-  for (const s of sections) await zip(path.join(zdir, `${s.folder}.zip`), onlyMedia(s));
   await zip(path.join(zdir, allName), sections.flatMap(onlyMedia));
   console.log('מעלה ZIP…');
   await run('rclone', ['sync', zdir, remote + '/ZIP - הורדה', ...opts], { maxBuffer: 1e8 });
@@ -159,7 +158,6 @@ if (args.drive) {
   const zipOf = name => { const e = byPath[`ZIP - הורדה/${name}`.normalize('NFC')]; return e && { id: e.ID, size: e.Size }; };
   for (const s of sections) {
     s.driveFolder = byPath[s.folder.normalize('NFC')] && folderUrl(byPath[s.folder.normalize('NFC')].ID);
-    s.zip = zipOf(`${s.folder}.zip`);
     for (const it of s.items) {
       const e = byPath[`${s.folder}/${it.name}`.normalize('NFC')];
       if (e) { it.drive = e.ID; it.size = e.Size; }
@@ -171,7 +169,7 @@ if (args.drive) {
   for (const s of sections) {
     const o = prev.sections.find(p => p.folder === s.folder);
     if (!o) continue;
-    s.driveFolder = o.driveFolder; s.zip = o.zip;
+    s.driveFolder = o.driveFolder;
     for (const it of s.items) { const oi = o.items.find(x => x.name === it.name); if (oi) { it.drive = oi.drive; it.size = oi.size; } }
   }
 }
@@ -192,7 +190,7 @@ await fs.writeFile(path.join(out, 'gallery.json'), JSON.stringify(gallery, null,
 const tpl = await fs.readFile(path.join(ROOT, 'tools/page.html'), 'utf8');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pageTitle = [gallery.client, gallery.title].filter(Boolean).join(' · ');
-const vars = { TITLE: esc(pageTitle), OG_IMAGE: esc(`${SITE.base}/${id}/${gallery.og || gallery.cover}`), URL: esc(`${SITE.base}/${id}/`) };
+const vars = { V: Date.now().toString(36), TITLE: esc(pageTitle), OG_IMAGE: esc(`${SITE.base}/${id}/${gallery.og || gallery.cover}`), URL: esc(`${SITE.base}/${id}/`) };
 await fs.writeFile(path.join(out, 'index.html'), tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => vars[k] ?? m));
 
 // ניקוי קבצים שכבר לא בשימוש

@@ -35,7 +35,7 @@ const canShareFiles = (() => {
   catch { return false; }
 })();
 const plural = (n, one, many) => n === 1 ? one : `${n.toLocaleString('he-IL')} ${many}`;
-const SHARE_CHUNK = 10; // מקור באיכות מלאה ~5MB לתמונה: 10 בכל פעם כדי לא להעמיס על הטלפון
+const SHARE_CHUNK = 60; // כל השמלה בבת אחת (הכי גדולה: 54), באיכות מלאה ~5MB לתמונה
 
 const app = document.getElementById('app');
 let G;
@@ -82,7 +82,7 @@ let eager = 8;
 const sections = G.sections.map(s => $('section', { class: 'section', id: s.key, 'aria-labelledby': `${s.key}-h` },
   $('div', { class: 'section-head' },
     $('div', {}, $('h2', { id: `${s.key}-h` }, s.title), $('p', { class: 'section-meta' }, counts(s.items))),
-    (isTouch || s.zip || s.driveFolder) && $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet(s), html: icon('download') + '<span>הורדה</span>', 'aria-label': `הורדת ${s.title}` })),
+    $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet(s), html: icon('download') + '<span>הורדה</span>', 'aria-label': `הורדת ${s.title}` })),
   $('div', { class: 'grid' }, s.items.map(it => {
     const i = all.indexOf(it);
     return $('a', {
@@ -211,24 +211,43 @@ const action = ({ ic, label, sub, href, download, onclick, primary }) => {
 
 // שמירה לתמונות בטלפון: מורידים מראש (כדי שחלון השיתוף ייפתח מיד בלחיצה) ואז navigator.share
 const fileName = it => it.name.replace(/\.[^.]+$/, it.type === 'video' ? '.mp4' : '.jpg');
-async function toFiles(items, signal) {
-  return Promise.all(items.map(async it => {
-    const r = await fetch(it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, { signal });
-    if (!r.ok) throw new Error(r.status);
+// 6 הורדות במקביל (כדי שדרייב לא יחסום), וניסיון חוזר אחד לכל קובץ
+async function toFiles(items, signal, onProgress) {
+  let n = 0;
+  const out = new Array(items.length);
+  await pool(items, 6, async (it, i) => { out[i] = await getFile(it, signal); onProgress?.(++n, items.length); });
+  return out;
+}
+async function pool(items, size, fn) {
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => { while (next < items.length) { const i = next++; await fn(items[i], i); } }));
+}
+async function getFile(it, signal) {
+  const url = it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large;
+  let r;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try { r = await fetch(url, { signal }); if (r.ok) break; } catch (err) { if (err.name === 'AbortError' || attempt) throw err; }
+    await new Promise(ok => setTimeout(ok, 800));
+  }
+  {
+    if (!r?.ok) throw new Error(r?.status || 'fetch');
     const blob = await r.blob();
+    // דרייב לפעמים מחזיר דף HTML (מכסה/סריקה) עם 200: אז לוקחים את העותק 2048 מהאתר ולא קובץ שבור
+    if (it.drive && blob.type.startsWith('text/')) return getFile({ ...it, drive: null }, signal);
     const type = it.type === 'video' ? 'video/mp4' : 'image/jpeg';
     return new File([blob], it.drive ? it.name : fileName(it), { type: blob.type && blob.type !== 'application/octet-stream' ? blob.type : type });
-  }));
+  }
 }
 function shareButton(items) {
-  let from = 0, ready = null, btn;
-  const label = () => items.length <= SHARE_CHUNK ? (items.length === 1 ? 'שמירה לתמונות בטלפון' : `שמירת ${items.length} תמונות לטלפון`)
-    : `שמירה לטלפון: ${from + 1}–${Math.min(from + SHARE_CHUNK, items.length)} מתוך ${items.length}`;
+  let from = 0, ready = null, btn, chunk = SHARE_CHUNK;
+  const label = () => items.length <= chunk ? (items.length === 1 ? 'שמירה לתמונות בטלפון' : `שמירת ${items.length} תמונות לטלפון`)
+    : `שמירה לטלפון: ${from + 1}–${Math.min(from + chunk, items.length)} מתוך ${items.length}`;
   const prep = () => {
-    const chunk = items.slice(from, from + SHARE_CHUNK);
+    const part = items.slice(from, from + chunk);
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
     btn.querySelector('small').textContent = 'מכין את הקבצים…';
-    ready = toFiles(chunk, sheetAbort?.signal).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'באיכות מלאה. בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
+    const small = btn.querySelector('small');
+    ready = toFiles(part, sheetAbort?.signal, (k, t) => { if (t > 1) small.textContent = `מכין ${k} מתוך ${t} באיכות מלאה…`; }).then(f => { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'באיכות מלאה. בחלון שייפתח בוחרים "שמירת תמונות"'; return f; },
       err => { btn.removeAttribute('aria-busy'); btn.querySelector('small').textContent = 'ההכנה נכשלה. לחיצה תנסה שוב.'; btn.disabled = false; ready = null; throw err; });
     ready.catch(() => {});
   };
@@ -236,13 +255,19 @@ function shareButton(items) {
     if (!ready) return prep();
     try {
       await navigator.share({ files: await ready });
-      from += SHARE_CHUNK;
+      from += chunk;
       if (from >= items.length) { toast('נשמר. התמונות נמצאות באפליקציית התמונות.'); from = 0; }
       else toast(`נשמרו ${from} מתוך ${items.length}. ממשיכים בלחיצה הבאה.`);
       btn.querySelector('b').textContent = label();
       prep();
     } catch (err) {
-      if (err.name !== 'AbortError') toast('השמירה לא הצליחה. אפשר לנסות שוב, או להוריד את הקובץ המקורי.');
+      if (err.name === 'AbortError') return;
+      if (chunk > 20) { // הטלפון לא עמד בכל הקבצים בבת אחת: ממשיכים בחבילות של 20 מאותם קבצים
+        chunk = 20; ready = ready.then(f => f.slice(0, chunk));
+        btn.querySelector('b').textContent = label();
+        return toast('נעבור לחבילות של 20. לחיצה נוספת שומרת.');
+      }
+      toast('השמירה לא הצליחה. אפשר לנסות שוב.');
     }
   } });
   if (!items.some(i => i.type === 'video')) queueMicrotask(prep);
@@ -254,6 +279,49 @@ function downloadButton(items) {
     items.forEach((it, k) => setTimeout(() => { const a = $('a', { href: it.drive ? driveUrl(it.drive) : it.type === 'video' ? it.src : it.large, download: fileName(it) }); document.body.append(a); a.click(); a.remove(); }, k * 350));
     toast(items.length === 1 ? 'ההורדה התחילה.' : `מוריד ${items.length} קבצים. אם הטלפון שואל, מאשרים הורדה של כמה קבצים.`);
   } });
+}
+
+// מחשב: האתר בונה ZIP של החלק מהקבצים המקוריים (דרייב מאפשר למשוך אותם), בלי דחיסה
+const CRC = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+function crc32(u8) { let c = ~0; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return ~c >>> 0; }
+async function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const data = new Uint8Array(await f.arrayBuffer()), name = enc.encode(f.name), crc = crc32(data);
+    const head = (sig, extra) => { const b = new DataView(new ArrayBuffer(extra)); b.setUint32(0, sig, true); return b; };
+    const l = head(0x04034b50, 30);
+    l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint16(8, 0, true); l.setUint16(10, 0, true); l.setUint16(12, 0x5A21, true);
+    l.setUint32(14, crc, true); l.setUint32(18, data.length, true); l.setUint32(22, data.length, true); l.setUint16(26, name.length, true);
+    const c = head(0x02014b50, 46);
+    c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x5A21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+    parts.push(l, name, data); central.push(c, name);
+    offset += 30 + name.length + data.length;
+  }
+  const size = central.reduce((a, p) => a + p.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, e], { type: 'application/zip' });
+}
+function zipButton(s) {
+  const total = s.items.reduce((a, it) => a + (it.size || 0), 0);
+  const btn = action({ ic: 'zip', label: 'הורדת ZIP של החלק', sub: `${counts(s.items)} באיכות מלאה${total ? ` · ${mb(total)}` : ''}`, primary: true, onclick: async () => {
+    const small = btn.querySelector('small'), was = small.textContent;
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    try {
+      const files = await toFiles(s.items, sheetAbort?.signal, (k, t) => { small.textContent = `מוריד ${k} מתוך ${t}…`; });
+      small.textContent = 'אורז…';
+      const url = URL.createObjectURL(await makeZip(files));
+      const a = $('a', { href: url, download: `${s.title}.zip` }); document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      small.textContent = was; toast('ה-ZIP ירד לתיקיית ההורדות.');
+    } catch (err) {
+      small.textContent = was;
+      if (err.name !== 'AbortError') toast('ההורדה נכשלה. בודקים את החיבור ומנסים שוב.');
+    } finally { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+  } });
+  return btn;
 }
 
 const fileCache = new Map();
@@ -287,19 +355,10 @@ async function quickSave(i, el) {
     .finally(() => el.classList.remove('is-loading'));
 }
 
-function openItemSheet(it) {
-  const video = it.type === 'video';
-  openSheet(video ? 'הורדת הסרטון' : 'הורדת התמונה', `${it.section.title} · ${it.pos + 1}`, [
-    canShareFiles ? shareButton([it]) : isAndroid && downloadButton([it]),
-    it.drive
-      ? action({ ic: 'file', label: video ? 'הסרטון המקורי' : 'קובץ מקורי באיכות מלאה', sub: [it.size && mb(it.size), isTouch && 'נשמר באפליקציית הקבצים'].filter(Boolean).join(' · '), href: driveUrl(it.drive), primary: !isTouch })
-      : action({ ic: 'file', label: video ? 'הורדת הסרטון' : 'הורדת התמונה', sub: 'איכות גבוהה', href: video ? it.src : it.large, download: fileName(it), primary: !isTouch }),
-  ]);
-}
 function openSectionSheet(s) {
   openSheet(s.title, counts(s.items), [
     canShareFiles ? shareButton(s.items) : isAndroid && downloadButton(s.items),
-    s.zip && action({ ic: 'zip', label: 'קובץ ZIP באיכות מלאה', sub: `${mb(s.zip.size)}${isTouch ? ' · נוח יותר במחשב' : ''}`, href: driveUrl(s.zip.id), primary: !isTouch }),
+    !isTouch && zipButton(s),
     s.driveFolder && action({ ic: 'folder', label: 'פתיחה בגוגל דרייב', sub: 'כל קובץ בנפרד, באיכות מלאה', href: s.driveFolder }),
   ]);
 }
