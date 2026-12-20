@@ -221,6 +221,7 @@ function togglePick(i) {
 }
 let press = null;
 document.addEventListener('pointerdown', e => {
+  suppressClick = false; // באייפון לחיצה ארוכה לא תמיד שולחת click, אז מאפסים בכל נגיעה חדשה
   const tile = e.target.closest('.tile');
   if (!tile || e.button) return;
   press = { x: e.clientX, y: e.clientY, t: setTimeout(() => { press = null; suppressClick = true; navigator.vibrate?.(10); togglePick(+tile.dataset.i); }, 450) };
