@@ -21,6 +21,7 @@ const icon = name => {
     folder: '<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
     play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
   }[name];
   return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 };
@@ -50,7 +51,13 @@ try {
 
 // רשימה שטוחה: ההחלקה בלייטבוקס עוברת ברצף בין החלקים
 const all = [];
-G.sections.forEach((s, si) => s.items.forEach((it, i) => all.push(Object.assign(it, { section: s, si, pos: i }))));
+G.sections.forEach((s, si) => { const group = { label: s.title, items: s.items }; s.items.forEach((it, i) => all.push(Object.assign(it, { section: s, si, pos: i, group }))); });
+const picks = all.length; // הנבחרות. אחריהן ברשימה: עוד תמונות ובונוס (נכנסות לגריד רק כשפותחים)
+G.sections.forEach((s, si) => [['more', 'עוד תמונות'], ['bonus', 'גרסאות בונוס']].forEach(([k, name]) => {
+  if (!s[k]) return;
+  const group = { label: `${s.nav} · ${name}`, items: s[k] };
+  s[k].forEach((it, i) => all.push(Object.assign(it, { section: s, si, pos: i, group })));
+}));
 const counts = items => {
   const v = items.filter(i => i.type === 'video').length, p = items.length - v;
   return [p && plural(p, 'תמונה אחת', 'תמונות'), v && plural(v, 'סרטון אחד', 'סרטונים')].filter(Boolean).join(' · ');
@@ -65,7 +72,7 @@ const cover = $('header', { class: 'cover' },
   $('div', { class: 'cover-text' },
     $('h1', {}, G.client),
     $('p', { class: 'cover-sub' }, [G.title, dateText].filter(Boolean).join(' · ')),
-    $('p', { class: 'cover-meta' }, counts(all)),
+    $('p', { class: 'cover-meta' }, counts(all.slice(0, picks)) + (all.length > picks ? ` · ועוד ${(all.length - picks).toLocaleString('he-IL')} בהרחבה` : '')),
     $('div', { class: 'cover-actions' },
       $('a', { class: 'btn btn-light', href: '#gallery' }, 'לצפייה בגלריה'),
       (G.drive?.zip || G.drive?.folder) && $('button', { class: 'btn btn-ghost', type: 'button', onclick: () => openAllSheet(), html: icon('download') + '<span>הורדת הכל</span>' }),
@@ -83,16 +90,38 @@ const sections = G.sections.map(s => $('section', { class: 'section', id: s.key,
   $('div', { class: 'section-head' },
     $('div', {}, $('h2', { id: `${s.key}-h` }, s.title), $('p', { class: 'section-meta' }, counts(s.items))),
     $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet(s), html: icon('download') + '<span>הורדה</span>', 'aria-label': `הורדת ${s.title}` })),
-  $('div', { class: 'grid' }, s.items.map(it => {
-    const i = all.indexOf(it);
-    return $('a', {
-      class: 'tile' + (it.type === 'video' ? ' is-video' : ''), href: it.large, 'data-i': i,
-      style: `--r:${(it.w / it.h).toFixed(4)};background-color:${it.color || '#13212D'}`,
-      'aria-label': `${it.type === 'video' ? 'סרטון' : 'תמונה'} ${it.pos + 1} מתוך ${s.items.length}, ${s.title}`,
-    },
-      $('img', { src: it.thumb, alt: '', width: it.w, height: it.h, loading: eager-- > 0 ? 'eager' : 'lazy', decoding: 'async', onload: e => e.target.classList.add('in') }),
-      it.type === 'video' && $('span', { class: 'play', html: icon('play') }));
-  }))));
+  grid(s.items),
+  extras(s)));
+function tile(it) {
+  return $('a', {
+    class: 'tile' + (it.type === 'video' ? ' is-video' : ''), href: it.large, 'data-i': all.indexOf(it),
+    style: `--r:${(it.w / it.h).toFixed(4)};background-color:${it.color || '#13212D'}`,
+    'aria-label': `${it.type === 'video' ? 'סרטון' : 'תמונה'} ${it.pos + 1} מתוך ${it.group.items.length}, ${it.group.label}`,
+  },
+    $('img', { src: it.thumb, alt: '', width: it.w, height: it.h, loading: eager-- > 0 ? 'eager' : 'lazy', decoding: 'async', onload: e => e.target.classList.add('in') }),
+    it.type === 'video' && $('span', { class: 'play', html: icon('play') }));
+}
+function grid(items) { return $('div', { class: 'grid' }, items.map(tile)); }
+// עוד תמונות ובונוס: סגורים, נפתחים בלחיצה. הנבחרות נשארות בראש
+function extras(s) {
+  const parts = [['more', `עוד ${s.more?.length} תמונות מהשמלה`, 'עוד תמונות'], ['bonus', `${s.bonus?.length} גרסאות בונוס`, 'גרסאות בונוס']].filter(([k]) => s[k]);
+  if (!parts.length) return null;
+  return $('div', { class: 'extras' }, parts.map(([k, label, name]) => {
+    const items = s[k], looks = k === 'bonus' ? [...new Set(items.map(i => i.look))] : null;
+    const body = $('div', { class: 'extra-body', hidden: true });
+    const btn = $('button', { class: 'extra-toggle', type: 'button', 'aria-expanded': 'false', onclick: () => {
+      const open = body.hidden;
+      if (open && !body.childElementCount) body.append(
+        $('div', { class: 'extra-head' },
+          $('p', { class: 'section-meta' }, looks ? looks.join(' · ') : 'עוד זוויות ורגעים מאותה שמלה'),
+          $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet({ title: `${s.title} · ${name}`, items, driveFolder: null }), html: icon('download') + '<span>הורדה</span>' })),
+        ...(looks ? looks.map(l => [$('h3', { class: 'look' }, l), grid(items.filter(i => i.look === l))]).flat() : [grid(items)]));
+      body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span').textContent = open ? `סגירת ${name}` : label;
+    } }, $('span', {}, label), $('i', { html: icon('chev') }));
+    return [btn, body];
+  }).flat());
+}
 
 const footer = $('footer', { class: 'footer' }, brand(), $('p', {}, `צילום ועריכה: N Vision · ${new Date().getFullYear()}`));
 app.replaceChildren(cover, $('div', { id: 'gallery' }), nav, $('main', {}, sections), footer);
@@ -126,7 +155,7 @@ const lightbox = new PhotoSwipeLightbox({
     type: it.type === 'video' ? 'video' : 'image', videoSrc: it.src, poster: it.large,
   })),
   pswpModule: () => import('./vendor/photoswipe.esm.min.js'),
-  bgOpacity: 1, preload: [1, 2], wheelToZoom: true, maxZoomLevel: 4, secondaryZoomLevel: 2.5,
+  bgOpacity: 1, preload: [1, 2], counter: false, wheelToZoom: true, maxZoomLevel: 4, secondaryZoomLevel: 2.5,
   showHideAnimationType: 'zoom', imageClickAction: 'zoom', tapAction: 'toggle-controls', doubleTapAction: 'zoom',
   closeTitle: 'סגירה', zoomTitle: 'הגדלה', arrowPrevTitle: 'הקודמת', arrowNextTitle: 'הבאה',
   errorMsg: 'התמונה לא נטענה. כדאי לבדוק את החיבור ולנסות שוב.', indexIndicatorSep: ' / ',
@@ -160,7 +189,7 @@ lightbox.on('uiRegister', () => {
   });
   ui.registerElement({
     name: 'nv-caption', order: 9, appendTo: 'root',
-    onInit: (el, pswp) => pswp.on('change', () => { const it = all[pswp.currIndex]; el.hidden = it.type === 'video'; el.textContent = `${it.section.title} · ${it.pos + 1} מתוך ${it.section.items.length}`; }),
+    onInit: (el, pswp) => pswp.on('change', () => { const it = all[pswp.currIndex]; el.hidden = it.type === 'video'; el.textContent = `${it.group.label} · ${it.pos + 1} מתוך ${it.group.items.length}`; }),
   });
 });
 lightbox.on('beforeOpen', () => pushLayer(() => lightbox.pswp?.close()));

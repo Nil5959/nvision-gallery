@@ -133,3 +133,17 @@ body.has-savebar .toast { bottom: calc(100px + var(--safe-b)); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
+
+/* עוד תמונות ובונוס: סגורים מתחת לנבחרות */
+.extras { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.extra-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-ctl);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-align: start; cursor: pointer; transition: background-color .15s ease-out; }
+.extra-toggle:hover { background: var(--surface-2); }
+.extra-toggle i { display: grid; color: var(--muted); transition: transform .2s ease-out; }
+.extra-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+.extra-body { padding: 8px 0 16px; }
+.extra-body[hidden] { display: none; }
+.extra-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.look { margin: 20px 0 10px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.extra-head + .look { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .extra-toggle i { transition: none; } }
