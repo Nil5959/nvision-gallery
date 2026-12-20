@@ -204,7 +204,7 @@ if (args.drive) {
   const extraName = `${(args.client || prev?.client || 'גלריה').replaceAll('/', '-')} - עוד תמונות ובונוס.zip`;
   const fromMain = sections.flatMap(s => (s.bonus || []).filter(i => !i.path.startsWith('עוד תמונות/')).map(i => i.path));
   const fromMore = sections.flatMap(s => [...(s.more || []), ...(s.bonus || [])].filter(i => i.path.startsWith('עוד תמונות/')).map(i => i.path.slice('עוד תמונות/'.length)));
-  if (fromMain.length + fromMore.length) {
+  if (args['extra-zip'] && fromMain.length + fromMore.length) { // כבד (כמה GB) ואיטי להעלאה: רק כשמבקשים
     console.log('בונה ZIP של עוד תמונות ובונוס…');
     await run('bsdtar', ['-a', '-cf', path.join(zdir, extraName), '--options', 'zip:compression=store',
       ...(fromMain.length ? ['-C', args.src, ...fromMain] : []), ...(fromMore.length ? ['-C', path.resolve(args.more), ...fromMore] : [])],

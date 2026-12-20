@@ -117,6 +117,7 @@ function extras(s) {
           $('button', { class: 'btn btn-small', type: 'button', onclick: () => openSectionSheet({ title: `${s.title} · ${name}`, items, driveFolder: null }), html: icon('download') + '<span>הורדה</span>' })),
         ...(looks ? looks.map(l => [$('h3', { class: 'look' }, l), grid(items.filter(i => i.look === l))]).flat() : [grid(items)]));
       body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      if (picked.size) drawSel();
       btn.querySelector('span').textContent = open ? `סגירת ${name}` : label;
     } }, $('span', {}, label), $('i', { html: icon('chev') }));
     return [btn, body];
@@ -196,10 +197,46 @@ lightbox.on('beforeOpen', () => pushLayer(() => lightbox.pswp?.close()));
 lightbox.on('close', () => setTimeout(popLayer));
 lightbox.init();
 
+// ---------- בחירה: לחיצה ארוכה על תמונה מתחילה בחירה, ואז שומרים רק את הנבחרות ----------
+const picked = new Set();
+const selbar = $('div', { class: 'savebar selbar', hidden: true });
+document.body.append(selbar);
+let suppressClick = false;
+function drawSel() {
+  document.body.classList.toggle('selecting', picked.size > 0);
+  document.querySelectorAll('.tile').forEach(t => t.classList.toggle('picked', picked.has(+t.dataset.i)));
+  if (!picked.size) { selbar.hidden = true; return; }
+  const items = [...picked].sort((a, b) => a - b).map(i => all[i]);
+  selbar.replaceChildren($('div', { class: 'savebar-row' },
+    $('button', { class: 'savebar-go', type: 'button', html: icon('phone') + `<span>${isTouch ? 'שמירת' : 'הורדת'} ${items.length === 1 ? 'תמונה אחת' : items.length + ' תמונות'}</span>`,
+      onclick: () => { clearSel(); startSave(items); } }),
+    $('button', { class: 'savebar-x', type: 'button', 'aria-label': 'ביטול הבחירה', title: 'ביטול הבחירה', onclick: clearSel, html: icon('close') })));
+  selbar.hidden = false;
+}
+function clearSel() { if (!picked.size) return; picked.clear(); drawSel(); popLayer(); }
+function togglePick(i) {
+  if (!picked.size) pushLayer(() => { picked.clear(); drawSel(); }); // "חזור" יוצא מהבחירה
+  picked.has(i) ? picked.delete(i) : picked.add(i);
+  if (!picked.size) { drawSel(); popLayer(); } else drawSel();
+}
+let press = null;
+document.addEventListener('pointerdown', e => {
+  const tile = e.target.closest('.tile');
+  if (!tile || e.button) return;
+  press = { x: e.clientX, y: e.clientY, t: setTimeout(() => { press = null; suppressClick = true; navigator.vibrate?.(10); togglePick(+tile.dataset.i); }, 450) };
+});
+const cancelPress = () => { if (press) { clearTimeout(press.t); press = null; } };
+document.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelPress(); });
+document.addEventListener('pointerup', cancelPress);
+document.addEventListener('pointercancel', cancelPress);
+document.addEventListener('contextmenu', e => { if (e.target.closest('.tile')) e.preventDefault(); });
+
 document.addEventListener('click', e => {
   const tile = e.target.closest('.tile');
   if (!tile || e.metaKey || e.ctrlKey) return;
   e.preventDefault();
+  if (suppressClick) { suppressClick = false; return; }
+  if (picked.size) return togglePick(+tile.dataset.i); // במצב בחירה לחיצה בוחרת
   lightbox.loadAndOpen(+tile.dataset.i);
 });
 
